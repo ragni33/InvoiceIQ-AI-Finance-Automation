@@ -1,0 +1,27 @@
+{
+  "name": "invoiceiq",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Demonstration of an AI-assisted invoice processing, validation and approval app",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write src"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 110
+  },
+  "dependencies": {
+    "@fontsource/geist": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}

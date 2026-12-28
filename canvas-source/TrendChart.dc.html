@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trend chart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}
+@keyframes tc-grow{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion: reduce){.tc-bar{animation:none !important}}</style>
+</helmet>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 8px; font-family: Geist, system-ui, sans-serif; font-size: 12px; color: #5A6582; font-variant-numeric: tabular-nums">
+<div role="img" aria-label="{{summary}}" style="display: flex; gap: 10px">
+<div style="position: relative; width: 34px; height: {{h}}px; flex: none"><sc-for list="{{grid}}" as="g" hint-placeholder-count="4"><span style="position: absolute; right: 0; top: {{g.top}}%; transform: translateY(-50%)">{{g.label}}</span></sc-for></div>
+<div style="position: relative; flex: 1; min-width: 0; height: {{h}}px" onMouseLeave="{{leave}}">
+<sc-for list="{{grid}}" as="g" hint-placeholder-count="4"><div style="position: absolute; left: 0; right: 0; top: {{g.top}}%; border-top: 1px solid {{g.line}}"></div></sc-for>
+<sc-if value="{{isLine}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible"><path d="{{area}}" fill="#4A4FD8" fill-opacity="0.07"></path><path d="{{path}}" fill="none" stroke="#4A4FD8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></sc-if>
+<div style="position: absolute; inset: 0; display: flex">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="12"><div onPointerEnter="{{c.enter}}" style="position: relative; flex: 1; min-width: 0; display: flex; justify-content: center; align-items: flex-end; background: {{c.bg}}">
+<sc-if value="{{isBar}}" hint-placeholder-val="{{ true }}"><div class="tc-bar" style="width: 56%; max-width: 30px; height: {{c.ht}}%; display: flex; flex-direction: column; gap: 2px; transform-origin: bottom; animation: tc-grow .5s cubic-bezier(.2,.7,.2,1) both"><div style="flex: {{c.b}} 1 0; background: #B4B8F2; border-radius: 3px 3px 0 0"></div><div style="flex: {{c.a}} 1 0; background: #1D2C5E"></div></div></sc-if>
+<sc-if value="{{isLine}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; top: {{c.y}}%; width: 9px; height: 9px; box-sizing: border-box; margin: -4.5px 0 0 -4.5px; border-radius: 50%; border: 2px solid #4A4FD8; background: #fff; opacity: {{c.dot}}"></div></sc-if>
+</div></sc-for>
+</div>
+<sc-if value="{{tip.on}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{tip.x}}%; top: 0; transform: translateX({{tip.shift}}); min-width: 132px; padding: 9px 11px; border-radius: 8px; background: #0F1A38; color: #fff; display: flex; flex-direction: column; gap: 3px; pointer-events: none; white-space: nowrap; z-index: 2; box-shadow: 0 8px 24px rgba(10,17,40,.18)"><span style="font-weight: 600">{{tip.title}}</span><span>{{tip.l1}}</span><sc-if value="{{tip.l2}}" hint-placeholder-val="{{ false }}"><span style="color: #C5CBF7">{{tip.l2}}</span></sc-if></div></sc-if>
+</div></div>
+<div style="display: flex; padding-left: 44px"><sc-for list="{{cols}}" as="c" hint-placeholder-count="12"><span style="flex: 1; min-width: 0; text-align: center; white-space: nowrap; color: {{c.lab}}">{{c.label}}</span></sc-for></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["bars","line"],"default":"bars"},"height":{"editor":"range","min":120,"max":320,"step":10,"default":200},"data":{"editor":null},"names":{"editor":null},"unit":{"editor":null},"summary":{"editor":null},"$preview":{"width":640,"height":250}}'>
+class Component extends DCLogic {
+state = { i: -1 };
+renderVals() {
+const p = this.props, kind = p.kind ?? 'bars', unit = p.unit ?? '';
+const data = p.data ?? [['Jul', 160, 136], ['Aug', 151, 123], ['Sep', 199, 133], ['Oct', 219, 129], ['Nov', 242, 125], ['Dec', 232, 109]].map((r) => ({ label: r[0], a: r[1], b: r[2] }));
+const names = p.names ?? ['Straight through', 'Reviewed by a person'];
+const tot = data.map((d) => d.a + (d.b || 0)), max = Math.max(1, ...tot);
+const step = [1, 2, 4, 5, 10, 20, 25, 50, 100, 150, 200, 500].find((s) => s * 4 >= max) || Math.ceil(max / 4);
+const n = Math.ceil(max / step), top = n * step, i = this.state.i, N = data.length;
+const f = (v) => (unit === '%' || unit === 'min' ? v.toFixed(1) + (unit === '%' ? '%' : ' min') : v.toLocaleString('en-IE'));
+const y = (v) => 100 - (v / top) * 100, x = (k) => ((k + 0.5) / N) * 100;
+const path = data.map((d, k) => (k ? 'L' : 'M') + x(k).toFixed(2) + ' ' + y(d.a).toFixed(2)).join(' ');
+const d = data[i];
+return {
+h: p.height ?? 200, isBar: kind === 'bars', isLine: kind === 'line',
+summary: p.summary ?? 'Monthly values: ' + data.map((r, k) => r.label + ' ' + f(tot[k])).join(', '),
+grid: Array.from({ length: n + 1 }, (_, k) => ({ top: (k / n) * 100, label: String(top - k * step) + (unit === '%' ? '%' : ''), line: k === n ? '#C3CADB' : '#EBEEF4' })),
+path, area: N ? path + ' L' + x(N - 1) + ' 100 L' + x(0) + ' 100 Z' : '',
+cols: data.map((r, k) => ({ ...r, label: p.compact && N > 6 && k % 2 === 0 ? '' : r.label, ht: (tot[k] / top) * 100, y: y(r.a), dot: k === i || k === N - 1 ? 1 : 0, bg: k === i ? 'rgba(74,79,216,.06)' : 'transparent', lab: k === i ? '#0F1A38' : '#5A6582', enter: () => this.setState({ i: k }) })),
+leave: () => this.setState({ i: -1 }),
+tip: d ? { on: true, x: x(i), shift: i < N / 3 ? '0' : i > (N * 2) / 3 ? '-100%' : '-50%', title: d.label + ' 2026' + (kind === 'bars' ? ' · ' + f(tot[i]) : ''), l1: names[0] + ': ' + f(d.a), l2: kind === 'bars' ? names[1] + ': ' + f(d.b) : '' } : { on: false }
+};
+}
+}
+</script>
+</body>
+</html>

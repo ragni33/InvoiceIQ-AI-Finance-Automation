@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>State message</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 260px; box-sizing: border-box; padding: 40px 24px; text-align: center; font-family: Geist, system-ui, sans-serif; color: #0F1A38">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h19l9 9v33H14z" fill="#fff" stroke="#B9C1D6"/><path d="M33 7v9h9" stroke="#B9C1D6"/><path d="{{glyph}}" stroke="{{tone}}" stroke-width="2.2"/></svg>
+<div style="display: flex; flex-direction: column; gap: 5px; max-width: 400px"><div style="font-size: 16px; font-weight: 600">{{title}}</div><div style="font-size: 14px; line-height: 1.5; color: #4A5675; text-wrap: pretty">{{body}}</div></div>
+<sc-if value="{{hasAction}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{act}}" style="min-height: 40px; padding: 0 16px; border: 1px solid #CDD4E3; border-radius: 8px; background: #fff; color: #0F1A38; font: 500 14px Geist, system-ui, sans-serif; cursor: pointer">{{action}}</button></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["empty","error","done"],"default":"empty"},"title":{"editor":null},"body":{"editor":null},"action":{"editor":null},"onAction":{"editor":null},"$preview":{"width":480,"height":280}}'>
+class Component extends DCLogic {
+renderVals() {
+const k = this.props.kind ?? 'empty', p = this.props;
+const D = { empty: ['No invoices match', 'Try a different supplier or clear the filters.', 'Clear filters'], error: ['Invoices could not be loaded', 'The connection timed out. Nothing was changed.', 'Try again'], done: ['Nothing left to review', 'Every flagged issue has a decision.', ''] }[k];
+const action = p.action ?? D[2];
+return { title: p.title ?? D[0], body: p.body ?? D[1], action, hasAction: !!action, act: p.onAction ?? (() => {}), tone: k === 'error' ? '#B3372B' : k === 'done' ? '#0B6353' : '#4A4FD8', glyph: k === 'error' ? 'M28 24v9M28 38.5v.2' : k === 'done' ? 'M21.5 31.5l4.5 4.5 9-10' : 'M21 27h14M21 33h14M21 39h7' };
+}
+}
+</script>
+</body>
+</html>

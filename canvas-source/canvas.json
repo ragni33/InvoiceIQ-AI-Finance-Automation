@@ -1,0 +1,210 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "InvoiceIQ app",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "app"
+  },
+  "MobileOverview.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile: Overview",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "app"
+  },
+  "MobileDocument.dc.html": {
+   "x": 1990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile: Document Intelligence",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "app"
+  },
+  "MobileApprovals.dc.html": {
+   "x": 2460,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Mobile: Approval Center",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "app"
+  },
+  "ScreenUpload.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "Upload Invoices",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenInvoices.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1060,
+   "title": "All Invoices",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenDocument.dc.html": {
+   "x": 0,
+   "y": 1180,
+   "w": 1440,
+   "h": 1620,
+   "title": "Document Intelligence",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenValidation.dc.html": {
+   "x": 1520,
+   "y": 1180,
+   "w": 1440,
+   "h": 1130,
+   "title": "AI Validation",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenApprovals.dc.html": {
+   "x": 0,
+   "y": 2920,
+   "w": 1440,
+   "h": 1180,
+   "title": "Approval Center",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenSuppliers.dc.html": {
+   "x": 1520,
+   "y": 2920,
+   "w": 1440,
+   "h": 980,
+   "title": "Suppliers",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenAnalytics.dc.html": {
+   "x": 0,
+   "y": 4220,
+   "w": 1440,
+   "h": 1260,
+   "title": "Analytics",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "ScreenSettings.dc.html": {
+   "x": 1520,
+   "y": 4220,
+   "w": 1440,
+   "h": 1510,
+   "title": "Settings",
+   "expand": "fill",
+   "is_interactive": true,
+   "page": "screens"
+  },
+  "InvoiceDocument.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 506,
+   "h": 693,
+   "page": "parts",
+   "is_interactive": false
+  },
+  "TrendChart.dc.html": {
+   "x": 586,
+   "y": 0,
+   "w": 640,
+   "h": 250,
+   "page": "parts",
+   "is_interactive": true
+  },
+  "StateMessage.dc.html": {
+   "x": 586,
+   "y": 370,
+   "w": 480,
+   "h": 280,
+   "page": "parts",
+   "is_interactive": false
+  },
+  "StatusBadge.dc.html": {
+   "x": 1306,
+   "y": 0,
+   "w": 200,
+   "h": 40,
+   "page": "parts",
+   "is_interactive": false
+  },
+  "ConfidenceMeter.dc.html": {
+   "x": 1306,
+   "y": 160,
+   "w": 120,
+   "h": 40,
+   "page": "parts",
+   "is_interactive": false
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-27T23:21:35.321Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas",
+  "page": "app"
+ },
+ "notes": {},
+ "order": [
+  "Main.dc.html",
+  "MobileOverview.dc.html",
+  "MobileDocument.dc.html",
+  "MobileApprovals.dc.html",
+  "ScreenUpload.dc.html",
+  "ScreenInvoices.dc.html",
+  "ScreenDocument.dc.html",
+  "ScreenValidation.dc.html",
+  "ScreenApprovals.dc.html",
+  "ScreenSuppliers.dc.html",
+  "ScreenAnalytics.dc.html",
+  "ScreenSettings.dc.html",
+  "InvoiceDocument.dc.html",
+  "TrendChart.dc.html",
+  "StateMessage.dc.html",
+  "StatusBadge.dc.html",
+  "ConfidenceMeter.dc.html"
+ ],
+ "pages": [
+  {
+   "id": "app",
+   "name": "App"
+  },
+  {
+   "id": "screens",
+   "name": "All screens"
+  },
+  {
+   "id": "parts",
+   "name": "Components"
+  }
+ ],
+ "title": "InvoiceIQ"
+}

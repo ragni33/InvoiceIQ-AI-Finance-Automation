@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InvoiceIQ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3A3FB8}a:hover{color:#24287F}
+.app{position:relative;display:flex;height:100vh;min-height:560px;overflow:hidden;background:#F7F8FB;color:#0F1A38;font:400 14px/1.45 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app *{box-sizing:border-box}
+.app button,.app input,.app select,.app textarea{font:inherit;color:inherit}
+.app h1,.app h2,.app h3,.app p{margin:0}
+.app button{cursor:pointer}.app button:disabled{cursor:not-allowed}
+.app :focus-visible{outline:2px solid #4A4FD8;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}.sub{color:#4A5675}.sm{font-size:13px}.b{font-weight:600}.md5{font-weight:500}
+.side{width:236px;flex:none;display:flex;flex-direction:column;background:#0A1128;color:#B9C2DC;padding:18px 12px 14px;overflow-y:auto}
+.nv{display:flex;align-items:center;gap:11px;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#B9C2DC!important;text-align:left;font-weight:500!important;transition:background .15s,color .15s}
+.nv:hover{background:#141D3D;color:#fff!important}.nv.on{background:#1C2750;color:#fff!important}
+.nv svg{flex:none;opacity:.85}.nv .ct{margin-left:auto;min-width:22px;padding:1px 6px;border-radius:5px;background:#2A3668;color:#E4E7FA;font-size:12px;text-align:center}
+.side :focus-visible{outline-color:#A9ADF0}
+.top{display:flex;align-items:center;gap:12px;height:60px;flex:none;padding:0 32px;background:#fff;border-bottom:1px solid #E4E8F0}
+.srch{position:relative;flex:1;max-width:400px}
+.inp{width:100%;height:38px;padding:0 11px;border:1px solid #CDD4E3;border-radius:8px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.inp::placeholder,.ta::placeholder{color:#646F8C;opacity:1}
+.inp:hover,.ta:hover{border-color:#A9B3CA}.inp:focus,.ta:focus{outline:0;border-color:#4A4FD8;box-shadow:0 0 0 3px rgba(74,79,216,.16)}
+.inp:disabled{background:#F4F5F9;color:#3D4867;-webkit-text-fill-color:#3D4867;opacity:1}
+.ta{width:100%;min-height:84px;padding:9px 11px;border:1px solid #CDD4E3;border-radius:8px;background:#fff;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid #CDD4E3;border-radius:8px;background:#fff;font-weight:500!important;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:#F4F5FA;border-color:#A9B3CA}.btn:active{transform:translateY(1px)}
+.btn.pri{background:#4A4FD8;border-color:#4A4FD8;color:#fff!important}.btn.pri:hover{background:#3A3FB8}
+.btn.danger{background:#A32A1F;border-color:#A32A1F;color:#fff!important}.btn.danger:hover{background:#86211A}
+.btn:disabled{opacity:.5}
+.lk{border:0;background:none;padding:4px 0;color:#3A3FB8!important;font-weight:500!important;text-align:left}.lk:hover{text-decoration:underline;text-underline-offset:3px}
+.ic{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border:1px solid #CDD4E3;border-radius:8px;background:#fff}.ic:hover{background:#F4F5FA}.ic:disabled{opacity:.4}
+.main{flex:1;min-width:0;overflow-y:auto;padding:28px 32px 48px}
+.scr{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:20px;animation:in .28s ease-out}
+@keyframes in{from{opacity:.2;transform:translateY(5px)}}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.hd h1{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.card{background:#fff;border:1px solid #E1E5EE;border-radius:10px;min-width:0}
+.pad{padding:20px 22px}
+.ct2{font-size:15px;font-weight:600}
+.ai{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px dashed #8F93E6;border-radius:5px;color:#3A3FB8;font-size:12px;font-weight:500;white-space:nowrap}
+.est{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px dashed #A9B3CA;border-radius:5px;color:#4A5675;font-size:12px;font-weight:500;white-space:nowrap}
+.segs{display:inline-flex;padding:3px;gap:2px;border-radius:9px;background:#E9ECF3}
+.seg{min-height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;color:#4A5675!important;font-weight:500!important;font-size:13px!important;white-space:nowrap}.seg.on{background:#fff;color:#0F1A38!important;box-shadow:0 1px 2px rgba(15,26,56,.12)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border:1px solid transparent;border-radius:7px;background:transparent;color:#4A5675!important;font-weight:500!important;font-size:13px!important;white-space:nowrap;flex:none}.tab:hover{background:#ECEFF6}.tab.on{background:#EEEFFC;border-color:#C9CBF5;color:#2D328F!important}
+.kpis{display:grid;grid-template-columns:1.35fr repeat(4,1fr)}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:18px 22px;border:0;border-right:1px solid #E9ECF3;background:transparent;text-align:left;min-width:0;transition:background .15s}.kpi:last-child{border-right:0}.kpi:hover{background:#FAFAFE}
+.kpi .v{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px}.g2e{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.t{width:100%;border-collapse:separate;border-spacing:0}
+.t th{padding:10px 12px;border-bottom:1px solid #E1E5EE;color:#4A5675;font-size:12.5px;font-weight:500;text-align:left;white-space:nowrap}
+.t td{padding:11px 12px;border-bottom:1px solid #EEF0F5;vertical-align:middle}.t tbody tr:last-child td{border-bottom:0}
+.t th:first-child,.t td:first-child{padding-left:22px}.t th:last-child,.t td:last-child{padding-right:22px}
+.t tbody th{padding:11px 12px;border-bottom:1px solid #EEF0F5}.t tbody tr:last-child th{border-bottom:0}.t .r{text-align:right}.t.hov tbody tr{cursor:pointer;transition:background .12s}.t.hov tbody tr:hover{background:#FAFAFE}
+.th{border:0;background:none;padding:4px 0;color:inherit!important;font-weight:500!important}.th:hover{color:#0F1A38!important}
+.nw{white-space:nowrap}.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scx{overflow-x:auto}
+.md{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:20px;align-items:start}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;padding:13px 18px;border:0;border-bottom:1px solid #EEF0F5;background:transparent;text-align:left;transition:background .12s}.lrow:last-child{border-bottom:0}.lrow:hover{background:#FAFAFE}.lrow.on{background:#F1F2FD}
+.back{display:none}
+.tk{position:relative;display:inline-block;width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid #B9C1D6;background:#fff}
+.tk.done{border-color:#0B6353;background:#0B6353}.tk.done:after{content:"";position:absolute;left:4.2px;top:1.6px;width:3px;height:6.5px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.tk.now{border:4.5px solid #4A4FD8}.tk.bad{border-color:#A32A1F;background:#A32A1F}.tk.warn{border-color:#B06A00;background:#B06A00}
+.tk.bad:after,.tk.warn:after{content:"!";position:absolute;inset:0;color:#fff;font:600 11px/13px Geist,system-ui,sans-serif;text-align:center}
+.dot{width:9px;height:9px;flex:none;margin-top:6px;border-radius:50%;background:#1D2C5E}.dot.ai{background:#fff;border:1.5px dashed #6A6FE0;height:9px;padding:0}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld .inp{border-style:dashed;border-color:#A9ADEE}.fld.ok .inp{border-style:solid;border-color:#CDD4E3}
+.fld.low .inp{border-color:#C98A1E;background:#FFFBF2}.fld.miss .inp{border-color:#B06A00;background:#FDF2DC}
+.fld .inp:focus{border-style:solid;border-color:#4A4FD8}.fld .inp:disabled{border-style:solid;border-color:#E1E5EE;background:#F4F5F9}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.docbox{overflow:auto;padding:22px;background:#E4E8F1;border-radius:0 0 10px 10px;max-height:900px}
+.sheet{width:max-content;margin:0 auto;box-shadow:0 1px 3px rgba(15,26,56,.12),0 10px 30px rgba(15,26,56,.08)}
+.doctabs{display:none}.w .docpane{position:sticky;top:0}.w .docpane .docbox{max-height:max(420px,calc(100vh - 170px))}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:230px;padding:28px;border:1.5px dashed #A9ADEE;border-radius:10px;background:#fff;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}.drop:hover,.drop.over{background:#F4F4FE;border-color:#4A4FD8}.drop:focus-within{outline:2px solid #4A4FD8;outline-offset:2px}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.uprow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid #EEF0F5}.uprow:last-child{border-bottom:0}.uprow.on{background:#F6F6FE}
+.sk{border-radius:6px;background:#E6E9F1;animation:pu 1.2s ease-in-out infinite alternate}@keyframes pu{to{opacity:.5}}
+.ov{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(10,17,40,.46);animation:fa .16s ease-out}@keyframes fa{from{opacity:0}}
+.dlg{width:100%;max-height:100%;overflow:auto;border-radius:12px;background:#fff;box-shadow:0 24px 70px rgba(10,17,40,.3);animation:in .2s ease-out;outline:0}
+.toast{display:flex;align-items:center;gap:11px;min-height:48px;max-width:440px;padding:8px 10px 8px 14px;border-radius:10px;background:#0F1A38;color:#fff;box-shadow:0 12px 34px rgba(10,17,40,.28);animation:in .22s ease-out}
+.toast button{min-height:32px;padding:0 9px;border:0;border-radius:6px;background:#243059;color:#fff!important;font-weight:500!important}.toast button:hover{background:#33427A}
+.sw{position:relative;width:38px;height:22px;flex:none}.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}.sw i{position:absolute;inset:0;border-radius:11px;background:#929CB6;transition:background .15s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}.sw input:checked+i{background:#4A4FD8}.sw input:checked+i:after{transform:translateX(16px)}.sw input:focus-visible+i{outline:2px solid #4A4FD8;outline-offset:2px}
+.steps{display:flex;gap:0}.step{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding-right:12px}.step:before{content:"";position:absolute;left:16px;right:0;top:7.5px;height:1px;background:#D3D8E4}.step:last-child:before{display:none}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr));gap:14px 22px}.kv dt{color:#4A5675;font-size:13px}.kv dd{margin:2px 0 0;font-weight:500;overflow-wrap:anywhere}
+.scrim{display:none}.menu{display:none}.cards{display:none}
+.m .g2,.m .g2e{grid-template-columns:minmax(0,1fr)}.m .kpis{grid-template-columns:repeat(6,1fr)}.m .kpi{grid-column:span 2}.m .kpi:nth-child(-n+2){grid-column:span 3;border-bottom:1px solid #E9ECF3}.m .kpi:nth-child(2){border-right:0}
+.m .split{grid-template-columns:minmax(0,1fr)}.m .doctabs{display:inline-flex}.m .pane{display:none}.m .pane.show{display:block}
+.m .side{width:212px}.m .md{grid-template-columns:minmax(250px,300px) minmax(0,1fr)}
+.n .side{position:absolute;inset:0 auto 0 0;width:268px;z-index:25;transform:translateX(-100%);visibility:hidden;transition:transform .2s,visibility .2s}.n.nav-open .side{transform:none;visibility:visible}.n.nav-open .scrim{display:block;position:absolute;inset:0;z-index:24;border:0;background:rgba(10,17,40,.46)}
+.n .menu{display:inline-grid}.n .top{padding:0 16px;gap:8px}.n .main{padding:20px 16px 90px}.n .wide{display:none}.n .cards{display:block}
+.n .btn,.n .ic,.n .inp,.n .seg,.n .tab,.n .nv{min-height:44px}.n .ic{width:44px;height:44px}.n .inp,.n .ta{font-size:16px}.n .lk{min-height:44px}
+.n .kpis{grid-template-columns:1fr 1fr}.n .kpi,.n .kpi:nth-child(-n+2){grid-column:auto;padding:15px 16px;border-bottom:1px solid #E9ECF3}.n .kpi:first-child{grid-column:1/-1;border-right:0}.n .kpi:nth-child(2){border-right:1px solid #E9ECF3}.n .kpi:nth-child(3){border-right:0}.n .kpi:nth-child(n+4){border-bottom:0}
+.amt{text-align:right}.n .amt{text-align:left}.n .md{grid-template-columns:minmax(0,1fr)}.n .md .dd{display:none}.n .md.showd .dd{display:block}.n .md.showd .ll{display:none}.n .back{display:inline-flex}
+.n .pad{padding:16px}.n .scr{gap:16px}.n .steps{flex-direction:column;gap:14px}.n .step{flex-direction:row;align-items:flex-start;gap:10px}.n .step:before{display:none}
+.n .t th:first-child,.n .t td:first-child{padding-left:16px}.n .docbox{padding:14px}
+.n .ov{place-items:end center;padding:12px}.n .full{width:100%}.n .full .btn{flex:1}
+@media (prefers-reduced-motion:reduce){.app *,.app *:after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div ref="{{root}}" class="{{mode}}">
+<button type="button" class="scrim" aria-label="Close menu" onClick="{{closeNav}}"></button>
+<aside class="side">
+<div style="display: flex; align-items: center; gap: 10px; padding: 2px 10px 20px; color: #fff"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 2h12l6 6v16H4z" fill="#4A4FD8"/><path d="M16 2v6h6z" fill="#A9ADF0"/><path d="M8.5 19v-4M12 19v-7M15.5 19v-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span style="font-size: 17px; font-weight: 600; letter-spacing: -.01em">InvoiceIQ</span></div>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px"><sc-for list="{{nav}}" as="n" hint-placeholder-count="8"><button type="button" class="{{n.cls}}" aria-current="{{n.on}}" onClick="{{n.go}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.d}}"/></svg><span>{{n.label}}</span><sc-if value="{{n.has}}"><span class="ct num">{{n.c}}</span></sc-if></button></sc-for></nav>
+<div style="margin-top: auto; padding: 24px 10px 0; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 12.5px; line-height: 1.5; color: #A3AECB">Demonstration. Companies are fictional and AI output is simulated.</p>
+<div style="display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #202B52"><span aria-hidden="true" style="display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #E4E7FA; color: #24345F; font-size: 12.5px; font-weight: 600">EM</span><span style="display: flex; flex-direction: column; line-height: 1.35"><span style="color: #fff; font-weight: 500">Elena Marchetti</span><span style="font-size: 12.5px">Finance manager</span></span></div>
+</div>
+</aside>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<header class="top">
+<button type="button" class="ic menu" aria-label="Open menu" onClick="{{openNav}}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<div class="srch"><input class="inp" type="search" aria-label="Search invoices and suppliers" placeholder="{{ph}}" value="{{q}}" onChange="{{onQ}}" onFocus="{{focQ}}" onBlur="{{blurQ}}">
+<sc-if value="{{showHits}}"><div class="card" style="position: absolute; z-index: 20; top: 44px; left: 0; right: 0; padding: 6px; box-shadow: 0 16px 44px rgba(15,26,56,.16)"><sc-for list="{{hits}}" as="h"><button type="button" class="lrow" style="border: 0; border-radius: 7px; padding: 9px 11px; grid-template-columns: minmax(0,1fr)" onClick="{{h.go}}"><span class="md5 ell">{{h.t}}</span><span class="sub sm ell">{{h.b}}</span></button></sc-for><sc-if value="{{noHits}}"><p class="sub" style="padding: 12px">Nothing found. Search by supplier, invoice number or PO.</p></sc-if></div></sc-if></div>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 14px"><span class="sub sm wide">Haldenbrook Group, 28 Dec 2026</span><button type="button" class="btn pri" onClick="{{toUpload}}">Upload</button></div>
+</header>
+<main class="main" ref="{{mainRef}}">
+<sc-if value="{{loading}}"><div class="scr" aria-busy="true" aria-label="Loading"><div class="sk" style="width: 190px; height: 28px"></div><div class="card kpis"><sc-for list="{{k5}}" as="k"><div class="kpi" style="gap: 10px"><div class="sk" style="width: 70%; height: 13px"></div><div class="sk" style="width: 50%; height: 26px"></div></div></sc-for></div><div class="card pad" style="display: flex; flex-direction: column; gap: 18px"><sc-for list="{{k6}}" as="k"><div class="sk" style="height: 22px"></div></sc-for></div></div></sc-if>
+<sc-if value="{{error}}"><div class="card" role="alert"><dc-import name="StateMessage" kind="error" on-action="{{retry}}" hint-size="100%,280px"></dc-import></div></sc-if>
+<sc-if value="{{blank}}"><div class="card"><dc-import name="StateMessage" title="No invoices yet" body="Upload your first invoice to see figures, checks and approvals here." action="Upload invoices" on-action="{{toUpload}}" hint-size="100%,280px"></dc-import></div></sc-if>
+<sc-if value="{{is.overview}}"><section class="scr" aria-label="Overview">
+<div class="hd"><div><h1>Overview</h1></div><div style="display: flex; align-items: center; gap: 12px"><span class="est">Demonstration data</span><div class="segs"><sc-for list="{{ov.ranges}}" as="r"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div></div></div>
+<div class="card kpis"><sc-for list="{{ov.kpi}}" as="k"><button type="button" class="kpi" onClick="{{k.go}}"><span class="sub sm">{{k.k}}</span><span class="v">{{k.v}}</span><span class="sub sm">{{k.n}}</span></button></sc-for></div>
+<div class="g2">
+<div class="card pad" style="display: flex; flex-direction: column; gap: 18px"><div class="hd" style="align-items: center"><h2 class="ct2">Invoices processed per month</h2><div class="sub sm" style="display: flex; flex-wrap: wrap; gap: 6px 16px"><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D2C5E"></span>Straight through</span><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #B4B8F2"></span>Reviewed by a person</span></div></div><dc-import name="TrendChart" kind="bars" compact="{{small}}" data="{{ov.bars}}" height="{{218}}" hint-size="100%,250px"></dc-import></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 16px"><div class="hd"><h2 class="ct2">Current invoices by status</h2><span class="sub sm num">{{ov.count}} invoices</span></div>
+<div aria-hidden="true" style="display: flex; gap: 2px; height: 14px; border-radius: 4px; overflow: hidden"><sc-for list="{{ov.dist}}" as="d"><span style="flex: {{d.grow}} 1 0; background: {{d.color}}"></span></sc-for></div>
+<div style="display: flex; flex-direction: column; margin: 0 -8px"><sc-for list="{{ov.dist}}" as="d"><button type="button" class="tab" style="width: 100%; gap: 10px; padding: 0 8px" onClick="{{d.pick}}"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{d.color}}"></span><span>{{d.label}}</span><span class="num" style="margin-left: auto; color: #0F1A38">{{d.c}}</span><span class="num" style="width: 34px; text-align: right; font-weight: 400">{{d.pct}}</span></button></sc-for></div></div>
+</div>
+<div class="g2e">
+<div class="card" style="display: flex; flex-direction: column"><div class="pad hd" style="padding-bottom: 6px; align-items: center"><h2 class="ct2">Insights</h2><span class="ai">Simulated AI</span></div><sc-for list="{{ov.ins}}" as="i"><div style="display: flex; flex-direction: column; gap: 3px; padding: 14px 22px; border-bottom: 1px solid #EEF0F5"><span class="md5">{{i.t}}</span><span class="sub">{{i.b}}</span><span><button type="button" class="lk" onClick="{{i.go}}">{{i.a}}</button></span></div></sc-for></div>
+<div class="card"><div class="pad" style="padding-bottom: 6px"><h2 class="ct2">Recent activity</h2></div><sc-for list="{{ov.act}}" as="a"><div style="display: flex; gap: 12px; padding: 12px 22px; border-bottom: 1px solid #EEF0F5"><span class="{{a.dot}}"></span><div style="min-width: 0; flex: 1"><div><button type="button" class="lk" style="padding: 0; min-height: 0" onClick="{{a.open}}">{{a.id}}</button> {{a.what}}</div><div class="sub sm">{{a.who}}, {{a.when}}</div></div></div></sc-for></div>
+</div>
+</section></sc-if>
+
+<sc-if value="{{is.upload}}"><section class="scr" aria-label="Upload invoices">
+<div class="hd"><h1>Upload Invoices</h1><span class="ai">Extraction is simulated</span></div>
+<div class="g2">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<label class="{{up.over}}" onDragOver="{{up.dragOver}}" onDragLeave="{{up.leave}}" onDrop="{{up.drop}}"><input type="file" multiple accept=".pdf,.png,.jpg,.jpeg" onChange="{{up.pick}}"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#4A4FD8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h14l7 7v13M10 4v32h12M24 4v7h7M30 37V28M26 31.5l4-4 4 4"/></svg><span style="font-size: 16px; font-weight: 600; margin-top: 6px">Drop invoices here or browse</span><span class="sub">PDF, PNG or JPG, up to 20 MB each</span></label>
+<sc-if value="{{up.err}}"><p role="alert" style="padding: 12px 16px; border-radius: 8px; background: #FCEDEA; color: #86211A">{{up.err}}</p></sc-if>
+<div class="card"><div class="pad hd" style="padding-bottom: 12px; align-items: center"><h2 class="ct2">Upload queue</h2><button type="button" class="btn" onClick="{{up.samples}}">Add sample invoices</button></div>
+<sc-if value="{{up.none}}"><p class="sub" style="padding: 4px 22px 24px">Nothing in the queue. Add your own files, or use the samples to see progress, extraction and a failed scan.</p></sc-if>
+<sc-for list="{{up.rows}}" as="u"><div class="{{u.cls}}"><button type="button" aria-label="Preview file" onClick="{{u.pick}}" style="display: grid; place-items: center; width: 44px; height: 52px; border: 1px solid #CDD4E3; border-radius: 6px; background: #fff; padding: 0"><span style="font-size: 12px; font-weight: 600; color: #3A3FB8">{{u.ext}}</span></button><div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; gap: 10px; justify-content: space-between"><span class="md5 ell">{{u.name}}</span><span class="sub sm nw num">{{u.sz}}</span></div><div role="progressbar" aria-label="Progress" aria-valuenow="{{u.w}}" style="height: 5px; border-radius: 3px; background: #E6E9F1; overflow: hidden"><div style="width: {{u.w}}%; height: 100%; border-radius: 3px; background: {{u.bar}}; transition: width .16s linear"></div></div><span class="sm" style="color: {{u.bar}}">{{u.label}}</span><sc-if value="{{u.err}}"><span class="sm" role="alert" style="color: #86211A">{{u.err}}</span></sc-if></div><div><sc-if value="{{u.done}}"><button type="button" class="btn" onClick="{{u.open}}">Review</button></sc-if><sc-if value="{{u.err}}"><button type="button" class="btn" onClick="{{u.retry}}">Try again</button></sc-if></div></div></sc-for></div>
+</div>
+<div class="card" style="align-self: start; overflow: hidden">
+<sc-if value="{{up.hasSel}}"><div class="pad" style="display: flex; flex-direction: column; gap: 3px"><h2 class="ct2 ell">{{up.sel.name}}</h2><span class="sub sm">Preview and extraction</span></div>
+<div style="background: #E4E8F1; padding: 18px; min-height: 340px; display: grid; place-items: center"><sc-if value="{{up.sel.hasDoc}}"><div class="sheet"><dc-import name="InvoiceDocument" doc="{{up.sel.doc}}" fs="{{6.5}}" hint-size="299px,410px"></dc-import></div></sc-if><sc-if value="{{up.sel.hasImg}}"><img src="{{up.sel.img}}" alt="Preview of the uploaded file" style="max-width: 100%; max-height: 420px"></sc-if><sc-if value="{{up.sel.wait}}"><span class="sub">{{up.sel.waitT}}</span></sc-if></div>
+<div class="pad" style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{up.sel.steps}}" as="p"><div style="display: flex; align-items: center; gap: 10px"><span class="{{p.tick}}"></span><span>{{p.t}}</span><span class="sm" style="margin-left: auto; color: {{p.c}}">{{p.st}}</span></div></sc-for>
+<sc-if value="{{up.sel.inv}}"><div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid #E9ECF3"><sc-for list="{{up.sel.found}}" as="f"><div style="display: flex; justify-content: space-between; gap: 12px"><span class="sub">{{f.k}}</span><span class="md5 num" style="text-align: right">{{f.v}}</span></div></sc-for><sc-if value="{{up.sel.own}}"><p class="sub sm">This demo does not read your file. The values are sample data.</p></sc-if><button type="button" class="btn pri" style="margin-top: 6px" onClick="{{up.sel.open}}">Review extracted data</button></div></sc-if></div></sc-if>
+<sc-if value="{{up.none}}"><div class="pad"><h2 class="ct2">Recently received</h2></div><sc-for list="{{up.recent}}" as="v"><button type="button" class="lrow" style="padding: 12px 22px" onClick="{{v.open}}"><span class="md5 ell">{{v.file}}</span><span class="num">{{v.total}}</span><span class="sub sm ell">{{v.supplier}}</span></button></sc-for></sc-if>
+</div></div>
+</section></sc-if>
+
+<sc-if value="{{is.invoices}}"><section class="scr" aria-label="All invoices">
+<div class="hd"><h1>All Invoices</h1><span class="sub num">{{li.sum}} in this view</span></div>
+<div class="card"><div style="display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 18px; border-bottom: 1px solid #E9ECF3"><input class="inp" type="search" aria-label="Filter invoices" placeholder="Supplier, invoice number, PO or amount" value="{{li.text}}" onChange="{{li.onText}}" style="flex: 1 1 260px; max-width: 360px"><select class="inp" aria-label="Supplier" value="{{li.sup}}" onChange="{{li.onSup}}" style="flex: 0 1 240px"><option value="all">All suppliers</option><option value="atel">Atelier Vauclair</option><option value="bren">Brennero Componenti</option><option value="kale">Kaleva Pilvi</option><option value="kest">Kestrel &amp; Vane</option><option value="lusi">Lusitânia Embalagens</option><option value="meri">Meridiaan Consulting</option><option value="nord">Nordhafen Logistik</option><option value="solm">Solmar Energía</option><option value="stei">Steinbach Präzision</option><option value="vand">Van der Linde Papier</option></select></div>
+<div class="tabs" style="padding: 10px 14px; border-bottom: 1px solid #E9ECF3"><sc-for list="{{li.tabs}}" as="t"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<span class="num" style="font-weight: 400">{{t.c}}</span></button></sc-for></div>
+<sc-if value="{{li.has}}"><div class="scx wide"><table class="t hov num"><thead><tr><th scope="col" style="width: 17%"><button type="button" class="th" onClick="{{li.so.n.go}}">Invoice {{li.so.n.a}}</button></th><th scope="col" style="width: 23%"><button type="button" class="th" onClick="{{li.so.supplier.go}}">Supplier {{li.so.supplier.a}}</button></th><th scope="col" style="width: 11%"><button type="button" class="th" onClick="{{li.so.date.go}}">Date {{li.so.date.a}}</button></th><th scope="col" style="width: 12%"><button type="button" class="th" onClick="{{li.so.due.go}}">Due {{li.so.due.a}}</button></th><th scope="col" class="r" style="width: 11%"><button type="button" class="th" onClick="{{li.so.total.go}}">Amount {{li.so.total.a}}</button></th><th scope="col" style="width: 9%">Confidence</th><th scope="col" style="width: 11%">Status</th><th scope="col" style="width: 6%"><br></th></tr></thead>
+<tbody><sc-for list="{{li.rows}}" as="v"><tr onClick="{{v.open}}"><td><button type="button" class="lk" style="padding: 0" onClick="{{v.open}}">{{v.id}}</button><div class="sub sm nw">{{v.number}}</div></td><td><div class="md5">{{v.supplier}}</div><div class="sub sm">{{v.place}}</div></td><td class="nw">{{v.date}}</td><td class="nw">{{v.due}}<div class="sm" style="color: {{v.dueC}}">{{v.dueNote}}</div></td><td class="r nw md5">{{v.total}}</td><td><dc-import name="ConfidenceMeter" value="{{v.conf}}" hint-size="60px,20px"></dc-import></td><td><dc-import name="StatusBadge" status="{{v.status}}" hint-size="120px,24px"></dc-import></td><td class="r"><button type="button" class="btn" style="min-height: 32px; padding: 0 10px" onClick="{{v.peek}}">Preview</button></td></tr></sc-for></tbody></table></div>
+<div class="cards"><sc-for list="{{li.rows}}" as="v"><button type="button" class="lrow" style="padding: 14px 16px; gap: 5px 12px" onClick="{{v.open}}"><span class="md5 ell">{{v.supplier}}</span><span class="num md5" style="text-align: right">{{v.total}}</span><span class="sub sm">{{v.id}}, {{v.dueM}}</span><span style="text-align: right"><dc-import name="StatusBadge" status="{{v.status}}" hint-size="120px,24px"></dc-import></span></button></sc-for></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 22px; border-top: 1px solid #E9ECF3"><span class="sub sm num">{{li.info}}</span><div style="display: flex; gap: 8px"><button type="button" class="btn" disabled="{{li.noPrev}}" onClick="{{li.prev}}">Previous</button><button type="button" class="btn" disabled="{{li.noNext}}" onClick="{{li.next}}">Next</button></div></div></sc-if>
+<sc-if value="{{li.none}}"><dc-import name="StateMessage" title="{{li.et}}" body="{{li.eb}}" action="{{li.ea}}" on-action="{{li.clear}}" hint-size="100%,280px"></dc-import></sc-if></div>
+</section></sc-if>
+<sc-if value="{{is.detail}}"><section class="scr" aria-label="Invoice detail">
+<div class="hd" style="align-items: center"><div style="display: flex; flex-direction: column; gap: 2px"><span><button type="button" class="lk" onClick="{{dt.back}}">← {{dt.backL}}</button></span><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px"><h1>{{dt.supplier}}</h1><dc-import name="StatusBadge" status="{{dt.status}}" hint-size="120px,24px"></dc-import></div><span class="sub num">{{dt.id}}, {{dt.number}}</span></div>
+<div class="full" style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="ic" aria-label="Previous invoice" disabled="{{dt.noPrev}}" onClick="{{dt.prev}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L6 9l5 5"/></svg></button><button type="button" class="ic" aria-label="Next invoice" disabled="{{dt.noNext}}" onClick="{{dt.next}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5-5 5"/></svg></button><button type="button" class="btn pri" disabled="{{dt.busy}}" onClick="{{dt.go}}">{{dt.act}}</button></div></div>
+<sc-if value="{{dt.err}}"><p role="alert" style="padding: 12px 16px; border-radius: 8px; background: #FCEDEA; color: #86211A">{{dt.err}}</p></sc-if>
+<div class="segs doctabs" style="align-self: flex-start"><sc-for list="{{dt.tabs}}" as="t"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<div class="split">
+<div class="{{dt.paneD}}"><div class="card" style="overflow: hidden"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px 10px 22px"><h2 class="ct2 ell" title="{{dt.file}}">{{dt.file}}</h2><div style="display: flex; align-items: center; gap: 8px"><button type="button" class="ic" aria-label="Zoom out" onClick="{{dt.zout}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10"/></svg></button><span class="sub sm num" style="width: 40px; text-align: center">{{dt.zl}}</span><button type="button" class="ic" aria-label="Zoom in" onClick="{{dt.zin}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10M8 3v10"/></svg></button></div></div><div class="docbox"><div class="sheet"><dc-import name="InvoiceDocument" doc="{{dt.doc}}" fs="{{dt.fs}}" focus="{{dt.focusDoc}}" hint-size="506px,693px"></dc-import></div></div></div></div>
+<div class="{{dt.paneF}}"><div class="card">
+<div class="pad hd" style="align-items: center; padding-bottom: 14px; border-bottom: 1px solid #E9ECF3"><div style="display: flex; flex-direction: column; gap: 2px"><div style="display: flex; align-items: center; gap: 10px"><h2 class="ct2">Extracted data</h2><span class="ai">Simulated AI</span></div><span class="sm" style="color: {{dt.needC}}">{{dt.need}}</span></div><sc-if value="{{dt.canAll}}"><button type="button" class="btn" onClick="{{dt.all}}">Confirm fields over 90%</button></sc-if><sc-if value="{{dt.ro}}"><span class="sub sm" style="max-width: 240px">{{dt.roT}}</span></sc-if></div>
+<sc-if value="{{dt.hasIss}}"><div style="padding: 12px 22px; background: #FCEDEA"><sc-for list="{{dt.iss}}" as="i"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px"><span class="md5" style="color: #86211A">{{i.t}}</span><button type="button" class="lk" onClick="{{i.go}}">Review issue</button></div></sc-for></div></sc-if>
+<sc-for list="{{dt.groups}}" as="g"><div class="pad" style="display: flex; flex-direction: column; gap: 14px; border-bottom: 1px solid #E9ECF3"><h3 class="b">{{g.t}}</h3><div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 14px 18px"><sc-for list="{{g.f}}" as="f"><div class="{{f.cls}}"><div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px"><label for="{{f.id}}" class="sub sm">{{f.label}}</label><div style="display: flex; align-items: center; gap: 8px"><dc-import name="ConfidenceMeter" value="{{f.conf}}" confirmed="{{f.ok}}" hint-size="60px,20px"></dc-import><sc-if value="{{f.can}}"><button type="button" class="lk sm" style="padding: 0; min-height: 0" onClick="{{f.yes}}" aria-label="Confirm {{f.label}}">Confirm</button></sc-if></div></div><input class="inp num" id="{{f.id}}" type="{{f.type}}" value="{{f.value}}" disabled="{{f.ro}}" onChange="{{f.change}}" onFocus="{{f.focus}}"><sc-if value="{{f.note}}"><span class="sm" style="color: #855000">{{f.note}}</span></sc-if></div></sc-for></div></div></sc-for>
+<div class="pad" style="display: flex; flex-direction: column; gap: 12px"><h3 class="b">Line items</h3><div class="scx" style="margin: 0 -22px"><table class="t num" style="min-width: 480px"><thead><tr><th scope="col" style="width: 46%">Description</th><th scope="col" style="width: 16%">Quantity</th><th scope="col" style="width: 17%">Unit price</th><th scope="col" class="r" style="width: 21%">Amount</th></tr></thead><tbody><sc-for list="{{dt.lines}}" as="l"><tr><td><input class="inp" aria-label="Description, line {{l.n}}" value="{{l.desc}}" disabled="{{l.ro}}" onChange="{{l.cd}}" onFocus="{{l.foc}}"></td><td><input class="inp" aria-label="Quantity, line {{l.n}}" value="{{l.qty}}" disabled="{{l.ro}}" onChange="{{l.cq}}" onFocus="{{l.foc}}"></td><td><input class="inp" aria-label="Unit price, line {{l.n}}" value="{{l.unit}}" disabled="{{l.ro}}" onChange="{{l.cu}}" onFocus="{{l.foc}}"></td><td class="r md5 nw">{{l.amt}}</td></tr></sc-for></tbody></table></div>
+<div style="display: flex; flex-direction: column; gap: 9px; padding-top: 12px; border-top: 1px solid #E9ECF3"><sc-for list="{{dt.checks}}" as="c"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><span class="{{c.cls}}"></span><span>{{c.k}}</span><span class="sub sm num" style="margin-left: auto">{{c.d}}</span></div></sc-for></div></div>
+</div></div></div>
+</section></sc-if>
+
+<sc-if value="{{is.validation}}"><section class="scr" aria-label="AI validation">
+<div class="hd"><div style="display: flex; flex-direction: column; gap: 3px"><div style="display: flex; align-items: center; gap: 12px"><h1>AI Validation</h1><span class="ai">Simulated AI</span></div><span class="sub num">{{va.sum}}</span></div><div class="segs"><sc-for list="{{va.view}}" as="t"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+<div class="tabs"><sc-for list="{{va.types}}" as="t"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<span class="num" style="font-weight: 400">{{t.c}}</span></button></sc-for></div>
+<sc-if value="{{va.none}}"><div class="card"><dc-import name="StateMessage" kind="done" title="{{va.et}}" body="{{va.eb}}" hint-size="100%,280px"></dc-import></div></sc-if>
+<sc-if value="{{va.has}}"><div class="{{va.cls}}">
+<div class="card ll" style="overflow: hidden"><sc-for list="{{va.rows}}" as="r"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}"><span class="md5" style="grid-column: 1 / -1">{{r.title}}</span><span class="sub sm ell">{{r.meta}}</span><span class="sm num">{{r.amt}}</span><span style="grid-column: 1 / -1; margin-top: 4px"><dc-import name="StatusBadge" status="{{r.risk}}" hint-size="90px,24px"></dc-import></span></button></sc-for></div>
+<div class="dd"><button type="button" class="btn back" style="margin-bottom: 14px" onClick="{{va.back}}">All issues</button><sc-if value="{{va.d}}"><div class="card">
+<div class="pad" style="display: flex; flex-direction: column; gap: 12px; padding-top: 24px"><div style="display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center"><dc-import name="StatusBadge" status="{{va.d.risk}}" hint-size="90px,24px"></dc-import><span class="sub sm">{{va.d.type}}</span></div><h2 style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; text-wrap: balance">{{va.d.title}}</h2><p style="max-width: 66ch; text-wrap: pretty">{{va.d.why}}</p></div>
+<div class="scx" style="border-top: 1px solid #E9ECF3; border-bottom: 1px solid #E9ECF3"><table class="t num" style="min-width: 420px"><thead><tr><th scope="col" style="width: 28%">Field</th><th scope="col" style="width: 36%">{{va.d.h1}}</th><th scope="col" style="width: 36%">{{va.d.h2}}</th></tr></thead><tbody><sc-for list="{{va.d.ev}}" as="e"><tr><th scope="row" style="font-size: 14px">{{e.k}}</th><td class="md5">{{e.a}}</td><td class="md5">{{e.b}}</td></tr></sc-for></tbody></table></div>
+<sc-if value="{{va.d.open}}"><div class="pad" style="display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-direction: column; gap: 4px"><h3 class="b">Recommended action</h3><p style="max-width: 66ch; text-wrap: pretty">{{va.d.rec}}</p></div><div class="full" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="{{va.d.main}}" onClick="{{va.d.go}}">{{va.d.al}}</button><button type="button" class="btn" onClick="{{va.d.goAlt}}">{{va.d.alt}}</button></div></div></sc-if>
+<sc-if value="{{va.d.shut}}"><div class="pad" style="display: flex; gap: 12px"><span class="tk done" style="margin-top: 2px"></span><div><div class="md5">{{va.d.how}}</div><sc-if value="{{va.d.hasNote}}"><div class="sub">{{va.d.note}}</div></sc-if><div class="sub sm">Resolved by Elena Marchetti</div></div></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 22px; border-top: 1px solid #E9ECF3; background: #FAFBFD; border-radius: 0 0 10px 10px"><div class="num"><div class="md5">{{va.d.supplier}}, {{va.d.total}}</div><div class="sub sm">{{va.d.inv}}, due date: {{va.d.due}}</div></div><div style="display: flex; gap: 8px"><button type="button" class="btn" onClick="{{va.d.peek}}">Preview</button><button type="button" class="btn" onClick="{{va.d.view}}">Open invoice</button></div></div>
+</div></sc-if></div></div></sc-if>
+</section></sc-if>
+
+<sc-if value="{{is.approvals}}"><section class="scr" aria-label="Approval center">
+<div class="hd"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Approval Center</h1><span class="sub num">{{ap.sum}}</span></div><div class="segs"><sc-for list="{{ap.view}}" as="t"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+<sc-if value="{{ap.none}}"><div class="card"><dc-import name="StateMessage" kind="done" title="{{ap.et}}" body="{{ap.eb}}" hint-size="100%,280px"></dc-import></div></sc-if>
+<sc-if value="{{ap.has}}"><div class="{{ap.cls}}">
+<div class="card ll" style="overflow: hidden"><sc-for list="{{ap.rows}}" as="r"><button type="button" class="{{r.cls}}" onClick="{{r.pick}}"><span class="md5 ell">{{r.title}}</span><span class="num md5">{{r.amt}}</span><span class="sub sm num">{{r.meta}}</span><span style="text-align: right"><sc-if value="{{r.late}}"><span class="sm" style="color: #855000; font-weight: 500">Due soon</span></sc-if></span><span style="grid-column: 1 / -1; margin-top: 4px"><dc-import name="StatusBadge" status="{{r.status}}" hint-size="120px,24px"></dc-import></span></button></sc-for></div>
+<div class="dd"><button type="button" class="btn back" style="margin-bottom: 14px" onClick="{{ap.back}}">All approvals</button><sc-if value="{{ap.d}}"><div style="display: flex; flex-direction: column; gap: 20px"><div class="card">
+<div class="pad hd" style="align-items: flex-start"><div style="display: flex; flex-direction: column; gap: 3px"><span class="sub num">{{ap.d.id}}, {{ap.d.number}}</span><h2 style="font-size: 19px; font-weight: 600; letter-spacing: -.01em">{{ap.d.supplier}}</h2></div><div class="num amt"><div style="font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em">{{ap.d.total}}</div><div class="sub sm">{{ap.d.net}} net, {{ap.d.tax}} VAT</div></div></div>
+<div class="pad" style="border-top: 1px solid #E9ECF3"><div class="steps"><sc-for list="{{ap.d.steps}}" as="p"><div class="step"><span class="{{p.cls}}"></span><div><div class="md5" style="color: {{p.c}}">{{p.t}}</div><div class="sub sm">{{p.w}}</div></div></div></sc-for></div></div>
+<div class="pad" style="border-top: 1px solid #E9ECF3; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(270px,100%),1fr)); gap: 20px 32px"><div style="display: flex; flex-direction: column; gap: 10px"><h3 class="b">Checks</h3><sc-for list="{{ap.d.checks}}" as="c"><div style="display: flex; gap: 10px"><span class="{{c.cls}}" style="margin-top: 2px"></span><span>{{c.t}}</span></div></sc-for></div><dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 9px 18px; align-content: start" class="num"><dt class="sub">Due</dt><dd style="margin: 0" class="md5">{{ap.d.due}} <span class="sub" style="font-weight: 400">{{ap.d.dueN}}</span></dd><dt class="sub">PO number</dt><dd style="margin: 0" class="md5">{{ap.d.po}}</dd><dt class="sub">IBAN</dt><dd style="margin: 0; overflow-wrap: anywhere" class="md5">{{ap.d.iban}}</dd></dl></div>
+<div style="padding: 16px 22px; border-top: 1px solid #E9ECF3; background: #FAFBFD; border-radius: 0 0 10px 10px; display: flex; flex-direction: column; gap: 12px"><sc-if value="{{ap.d.mine}}"><div class="full" style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn pri" onClick="{{ap.d.approve}}">Approve</button><button type="button" class="btn" onClick="{{ap.d.fix}}">Request correction</button><button type="button" class="btn" style="color: #A32A1F" onClick="{{ap.d.reject}}">Reject</button><button type="button" class="btn" style="margin-left: auto" onClick="{{ap.d.peek}}">Preview invoice</button></div><p class="sub sm">You decide. InvoiceIQ never approves or pays an invoice by itself.</p></sc-if><sc-if value="{{ap.d.second}}"><div class="hd" style="align-items: center"><span>You approved this. Tomasz Reinholt (CFO) has to approve it next.</span><button type="button" class="btn" onClick="{{ap.d.remind}}">Remind Tomasz</button></div></sc-if></div></div>
+<div class="g2e"><div class="card pad" style="display: flex; flex-direction: column; gap: 14px"><h3 class="ct2">Comments</h3><sc-if value="{{ap.d.noCom}}"><p class="sub">No comments yet.</p></sc-if><sc-for list="{{ap.d.com}}" as="c"><div style="display: flex; gap: 11px"><span aria-hidden="true" style="display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: #E9EDF6; color: #24345F; font-size: 12px; font-weight: 600">{{c.in}}</span><div><div><span class="md5">{{c.who}}</span> <span class="sub sm">{{c.when}}</span></div><p style="text-wrap: pretty">{{c.t}}</p></div></div></sc-for><textarea class="ta" aria-label="Add a comment" placeholder="Add a comment" value="{{ap.comment}}" onChange="{{ap.onComment}}"></textarea><div><button type="button" class="btn" disabled="{{ap.noSend}}" onClick="{{ap.send}}">Post comment</button></div></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 14px"><div class="hd" style="align-items: center"><h3 class="ct2">Audit trail</h3><button type="button" class="lk" onClick="{{ap.d.view}}">Open invoice</button></div><sc-for list="{{ap.d.log}}" as="l"><div style="display: flex; gap: 12px"><span class="{{l.dot}}"></span><div><div style="text-wrap: pretty">{{l.what}}</div><div class="sub sm">{{l.who}}, {{l.when}}</div></div></div></sc-for></div></div>
+</div></sc-if></div></div></sc-if>
+</section></sc-if>
+<sc-if value="{{is.suppliers}}"><section class="scr" aria-label="Suppliers">
+<div class="hd"><div style="display: flex; flex-direction: column; gap: 3px"><h1>Suppliers</h1><span class="sub num">{{su.sum}}</span></div><span class="est">Demonstration data</span></div>
+<div class="{{su.cls}}">
+<div class="card ll" style="overflow: hidden"><div style="padding: 14px 18px; border-bottom: 1px solid #E9ECF3"><input class="inp" type="search" aria-label="Find a supplier" placeholder="Name, city or category" value="{{su.text}}" onChange="{{su.onText}}"></div><sc-for list="{{su.rows}}" as="r"><button type="button" class="{{r.cls}}" style="grid-template-columns: 34px minmax(0,1fr) auto; align-items: center" onClick="{{r.pick}}"><span aria-hidden="true" style="grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: {{r.shape}}; background: {{r.ink}}; color: #fff; font-weight: 600">{{r.mark}}</span><span class="md5 ell">{{r.title}}</span><span class="num sm">{{r.amt}}</span><span class="sub sm">{{r.meta}}</span></button></sc-for><sc-if value="{{su.none}}"><dc-import name="StateMessage" title="No supplier found" body="Check the spelling or search by city." action="Clear search" on-action="{{su.clear}}" hint-size="100%,280px"></dc-import></sc-if></div>
+<div class="dd"><button type="button" class="btn back" style="margin-bottom: 14px" onClick="{{su.back}}">All suppliers</button><sc-if value="{{su.d}}"><div class="card">
+<div class="pad" style="display: flex; align-items: center; gap: 14px"><span aria-hidden="true" style="display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: {{su.d.shape}}; background: {{su.d.ink}}; color: #fff; font-size: 20px; font-weight: 600">{{su.d.mark}}</span><div><h2 style="font-size: 19px; font-weight: 600; letter-spacing: -.01em">{{su.d.name}}</h2><span class="sub">{{su.d.cat}}</span></div></div>
+<dl class="kv pad num" style="margin: 0; grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); border-top: 1px solid #E9ECF3"><sc-for list="{{su.d.stats}}" as="k"><div><dt>{{k.k}}</dt><dd style="font-size: 19px; font-weight: 600; letter-spacing: -.01em">{{k.v}}</dd></div></sc-for></dl>
+<dl class="kv pad num" style="margin: 0; border-top: 1px solid #E9ECF3"><sc-for list="{{su.d.facts}}" as="k"><div><dt>{{k.k}}</dt><dd>{{k.v}}</dd></div></sc-for></dl>
+<div class="tabs" style="padding: 10px 14px; border-top: 1px solid #E9ECF3; border-bottom: 1px solid #E9ECF3"><sc-for list="{{su.d.tabs}}" as="t"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+<sc-if value="{{su.d.isH}}"><sc-if value="{{su.d.hasR}}"><div class="scx"><table class="t hov num" style="min-width: 520px"><thead><tr><th scope="col" style="width: 30%">Invoice</th><th scope="col" style="width: 22%">Due</th><th scope="col" class="r" style="width: 20%">Amount</th><th scope="col" style="width: 28%">Status</th></tr></thead><tbody><sc-for list="{{su.d.rows}}" as="v"><tr onClick="{{v.open}}"><td><button type="button" class="lk" style="padding: 0" onClick="{{v.open}}">{{v.id}}</button><div class="sub sm">{{v.number}}</div></td><td>{{v.due}}</td><td class="r md5">{{v.total}}</td><td><dc-import name="StatusBadge" status="{{v.status}}" hint-size="120px,24px"></dc-import></td></tr></sc-for></tbody></table></div></sc-if><sc-if value="{{su.d.noR}}"><p class="sub pad">Nothing is outstanding with this supplier.</p></sc-if></sc-if>
+<sc-if value="{{su.d.isI}}"><div class="pad" style="display: flex; flex-direction: column; gap: 16px"><sc-if value="{{su.d.hasRec}}"><span class="sub sm">Times found in 2026</span></sc-if><sc-for list="{{su.d.rec}}" as="r"><div style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px"><span>{{r.t}}</span><span class="num md5">{{r.c}}</span><div style="grid-column: 1 / -1; height: 8px; border-radius: 2px; background: #EEF0F5"><div style="width: {{r.w}}%; height: 100%; border-radius: 2px; background: #4A4FD8"></div></div></div></sc-for><sc-if value="{{su.d.noRec}}"><p class="sub">No recurring discrepancies this year.</p></sc-if><sc-if value="{{su.d.hasOpen}}"><div style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid #E9ECF3"><h3 class="b">Open now</h3><sc-for list="{{su.d.openI}}" as="o"><div><button type="button" class="lk" onClick="{{o.go}}">{{o.id}}</button> {{o.t}}</div></sc-for></div></sc-if></div></sc-if>
+</div></sc-if></div></div>
+</section></sc-if>
+
+<sc-if value="{{is.analytics}}"><section class="scr" aria-label="Analytics">
+<div class="hd"><h1>Analytics</h1><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span class="est">Demonstration data</span><div class="segs"><sc-for list="{{an.ranges}}" as="r"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for></div></div></div>
+<div class="card pad" style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px 48px; background: #0F1A38; border-color: #0F1A38; color: #fff"><div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #C3CBE2">Estimated operational savings</span><span class="num" style="font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em">{{an.save}}</span><span class="num" style="color: #C3CBE2">{{an.hrs}} hours of manual entry avoided</span></div><div style="flex: 1 1 280px; max-width: 480px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px"><p class="num" style="color: #C3CBE2; text-wrap: pretty">How this is estimated: {{an.how}}</p><button type="button" class="lk" style="color: #C9CCFA !important; text-decoration: underline; text-underline-offset: 3px" onClick="{{an.change}}"><span style="color: #C9CCFA">Change the assumptions</span></button></div></div>
+<div class="g2">
+<div class="card pad" style="display: flex; flex-direction: column; gap: 18px"><div class="hd"><div><h2 class="ct2">Monthly invoice volume</h2><div class="sub sm num">{{an.vol}} invoices, {{an.volN}}</div></div><div class="sub sm" style="display: flex; flex-wrap: wrap; gap: 6px 16px"><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #1D2C5E"></span>Straight through</span><span style="display: inline-flex; align-items: center; gap: 7px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #B4B8F2"></span>Reviewed by a person</span></div></div><dc-import name="TrendChart" kind="bars" compact="{{small}}" data="{{an.bars}}" height="{{220}}" hint-size="100%,250px"></dc-import></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 16px"><div><h2 class="ct2">Processing efficiency</h2><div class="sub sm">Invoices that needed no manual change</div></div><div><div class="num" style="font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -.02em">{{an.auto}}</div><div class="sub num">{{an.autoN}}</div></div><div aria-hidden="true" style="height: 10px; border-radius: 3px; background: #E2E4FA"><div style="width: {{an.auto}}; height: 100%; border-radius: 3px 0 0 3px; background: #1D2C5E"></div></div><p class="sub sm" style="text-wrap: pretty">A person still approves every invoice, including those that went straight through.</p></div></div>
+<div class="g2e">
+<div class="card pad" style="display: flex; flex-direction: column; gap: 18px"><div class="hd"><div><h2 class="ct2">Average review time</h2><div class="sub sm num">{{an.minN}}</div></div><span class="num" style="font-size: 22px; font-weight: 600">{{an.min}}</span></div><dc-import name="TrendChart" kind="line" compact="{{small}}" unit="min" data="{{an.time}}" names="{{an.n1}}" height="{{170}}" hint-size="100%,200px"></dc-import></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 18px"><div class="hd"><div><h2 class="ct2">Discrepancy rate</h2><div class="sub sm num">{{an.discN}}</div></div><span class="num" style="font-size: 22px; font-weight: 600">{{an.disc}}</span></div><dc-import name="TrendChart" kind="line" compact="{{small}}" unit="%" data="{{an.rate}}" names="{{an.n2}}" height="{{170}}" hint-size="100%,200px"></dc-import></div></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 16px"><h2 class="ct2">Discrepancies by type</h2><div style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{an.types}}" as="t"><div style="display: grid; grid-template-columns: minmax(110px,170px) minmax(0,1fr) 32px; align-items: center; gap: 14px"><span>{{t.t}}</span><div style="height: 14px"><div style="width: {{t.w}}%; height: 100%; border-radius: 0 3px 3px 0; background: #4A4FD8"></div></div><span class="num md5" style="text-align: right">{{t.c}}</span></div></sc-for></div></div>
+</section></sc-if>
+
+<sc-if value="{{is.settings}}"><section class="scr" style="max-width: 900px; margin: 0" aria-label="Settings">
+<div class="hd"><div><h1>Settings</h1><span class="sub">Changes apply right away and last until you reload.</span></div></div>
+<div class="card"><div class="pad" style="display: flex; flex-direction: column; gap: 18px"><h2 class="ct2">Approval policy</h2><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px 24px"><div><label for="s-sec" class="md5">Second approver for large invoices</label><div class="sub sm">Tomasz Reinholt (CFO) also approves above the limit</div></div><span class="sw"><input type="checkbox" id="s-sec" checked="{{se.b.second}}" onChange="{{se.sec}}"><i></i></span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px 24px"><label for="s-th" class="md5">Limit in euros</label><input class="inp num" id="s-th" value="{{se.b.threshold}}" onChange="{{se.th}}" style="width: 110px; flex: none; text-align: right"></div></div></div>
+<div class="card"><div class="pad" style="display: flex; flex-direction: column; gap: 18px"><div><h2 class="ct2">Validation rules</h2><span class="sub sm">Used when you validate an invoice from now on</span></div><sc-for list="{{se.rules}}" as="r"><div style="display: flex; align-items: center; justify-content: space-between; gap: 24px"><div><label for="{{r.id}}" class="md5">{{r.t}}</label><div class="sub sm">{{r.b}}</div></div><span class="sw"><input type="checkbox" id="{{r.id}}" checked="{{r.on}}" onChange="{{r.ch}}"><i></i></span></div></sc-for><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px 24px"><label for="s-tol" class="md5">Rounding tolerance in euros</label><input class="inp num" id="s-tol" value="{{se.b.tol}}" onChange="{{se.tol}}" style="width: 110px; flex: none; text-align: right"></div></div></div>
+<div class="card"><div class="pad" style="display: flex; flex-direction: column; gap: 18px"><div><h2 class="ct2">Savings estimate</h2><span class="sub sm">Feeds hours saved on Overview and Analytics</span></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px 24px"><label for="s-ba" class="md5">Minutes to process one invoice by hand</label><input class="inp num" id="s-ba" value="{{se.b.base}}" onChange="{{se.base}}" style="width: 110px; flex: none; text-align: right"></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px 24px"><label for="s-ra" class="md5">Hourly cost in euros</label><input class="inp num" id="s-ra" value="{{se.b.rate}}" onChange="{{se.rate}}" style="width: 110px; flex: none; text-align: right"></div></div></div>
+<div class="card"><div class="pad" style="padding-bottom: 8px"><h2 class="ct2">Integrations</h2><span class="sub sm">Planned connection points. None is connected in this demo.</span></div><sc-for list="{{se.ints}}" as="i"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 13px 22px; border-top: 1px solid #EEF0F5"><div style="min-width: 0"><div class="md5">{{i.t}}</div><div class="sub sm">{{i.b}}</div></div><span class="sm sub">{{i.c}}</span></div></sc-for></div>
+<div class="card pad" style="display: flex; flex-direction: column; gap: 14px"><div><h2 class="ct2">Demonstration states</h2><span class="sub sm">Show how the app behaves when it is new or when loading fails</span></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="btn" onClick="{{se.empty}}">Show empty workspace</button><button type="button" class="btn" onClick="{{se.error}}">Show loading error</button><button type="button" class="btn" onClick="{{se.reset}}">Restore demo data</button></div></div>
+</section></sc-if>
+</main></div>
+<div aria-live="polite" style="position: absolute; right: 20px; bottom: 20px; left: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none"><sc-for list="{{toasts}}" as="t"><div class="toast" style="pointer-events: auto"><span class="{{t.cls}}"></span><span style="flex: 1">{{t.msg}}</span><sc-if value="{{t.hasU}}"><button type="button" onClick="{{t.un}}">Undo</button></sc-if><button type="button" aria-label="Dismiss" onClick="{{t.x}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div></sc-for></div>
+<sc-if value="{{hasPv}}"><div class="ov" onKeyDown="{{esc}}"><div class="dlg" role="dialog" aria-modal="true" aria-label="Invoice preview" tabindex="-1" ref="{{dlg}}" style="max-width: 660px; display: flex; flex-direction: column"><div style="display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 22px"><div style="flex: 1; min-width: 0"><h2 class="ct2">{{pv.id}}</h2><div class="sub sm ell">{{pv.file}}</div></div><button type="button" class="btn" onClick="{{pv.open}}">Open</button><button type="button" class="ic" data-first="1" aria-label="Close preview" onClick="{{noP}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><div class="docbox" style="border-radius: 0; max-height: none; flex: 1; min-height: 0"><div class="sheet"><dc-import name="InvoiceDocument" doc="{{pv.doc}}" fs="{{pv.fs}}" hint-size="529px,725px"></dc-import></div></div></div></div></sc-if>
+<sc-if value="{{hasModal}}"><div class="ov" onKeyDown="{{esc}}"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="m-t" tabindex="-1" ref="{{dlg}}" style="max-width: 480px"><div class="pad" style="display: flex; flex-direction: column; gap: 16px; padding: 24px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 id="m-t" style="font-size: 18px; line-height: 1.3; font-weight: 600">{{modal.title}}</h2><p class="sub" style="text-wrap: pretty">{{modal.note}}</p></div>
+<div class="num" style="display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 14px; padding: 12px 14px; border-radius: 8px; background: #F4F5FA"><span class="md5">{{modal.sup}}</span><span class="b">{{modal.total}}</span><span class="sub sm" style="grid-column: 1 / -1">{{modal.iban}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="m-x" class="md5">{{modal.lab}}</label><textarea class="ta" id="m-x" data-first="1" value="{{mText}}" onChange="{{onM}}"></textarea></div>
+<sc-if value="{{modal.tick}}"><label style="display: flex; gap: 10px; align-items: flex-start; cursor: pointer"><input type="checkbox" checked="{{modal.ticked}}" onChange="{{onT}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #4A4FD8; flex: none"><span>I checked the amount and bank details against the original</span></label></sc-if>
+<sc-if value="{{mErr}}"><p role="alert" style="color: #A32A1F">{{mErr}}</p></sc-if>
+<div class="full" style="display: flex; justify-content: flex-end; gap: 10px"><button type="button" class="btn" onClick="{{noM}}">Cancel</button><button type="button" class="{{modal.cls}}" disabled="{{mBusy}}" onClick="{{okM}}">{{modal.go}}</button></div></div></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"screen":{"editor":"enum","options":["overview","upload","invoices","detail","validation","approvals","suppliers","analytics","settings"],"default":"overview"},"$preview":{"width":1440,"height":1240}}'>
+/* ---------- Synthetic data: fictional companies, amounts in EUR ---------- */
+const TODAY = '2026-12-28';
+let TOL = 0.05;
+const SUP = [
+['nord', 'Nordhafen Logistik GmbH', 'Hamburg', 'DE', 'Germany', 'DE 293 847 561', 19, 30, 'Freight and logistics', 'rechnung@nordhafen.example', 2021, 'DE12 2005 •••• 4471 03', 'Kaistraße 14, 20457 Hamburg', 'de', 0, '#17456B', '50%', 412, 684200, [['Duplicate submission', 5], ['Missing PO number', 2]]],
+['atel', 'Atelier Vauclair SARL', 'Lyon', 'FR', 'France', 'FR 48 512 330 974', 20, 30, 'Design and print', 'compta@vauclair.example', 2022, 'FR76 1009 •••• 2280 41', '9 rue des Tisserands, 69004 Lyon', 'fr', 1, '#7A3B2E', '0', 96, 318400, [['Missing PO number', 11], ['Missing due date', 7]]],
+['bren', 'Brennero Componenti S.r.l.', 'Bolzano', 'IT', 'Italy', 'IT 02741 890 217', 22, 30, 'Industrial parts', 'amministrazione@brennero.example', 2019, 'IT60 X054 •••• 1123 45', 'Via dell’Industria 31, 39100 Bolzano', 'it', 2, '#23553B', '20%', 268, 1942600, [['Subtotal does not match lines', 9], ['VAT miscalculated', 3]]],
+['kest', 'Kestrel & Vane Ltd', 'Dublin', 'IE', 'Ireland', 'IE 6388047V', 23, 30, 'Legal and advisory', 'accounts@kestrelvane.example', 2023, 'IE29 AIBK •••• 7781 90', '22 Harcourt Row, Dublin 2', 'en', 3, '#2E2A55', '0', 41, 226900, []],
+['vand', 'Van der Linde Papier B.V.', 'Utrecht', 'NL', 'Netherlands', 'NL 8214.77.390.B01', 21, 30, 'Office supplies', 'facturen@vdlinde.example', 2020, 'NL91 ABNA •••• 0417 64', 'Oudegracht 218, 3511 NR Utrecht', 'nl', 4, '#5B4A12', '50%', 187, 142300, [['Rounding difference', 6]]],
+['solm', 'Solmar Energía S.L.', 'Valencia', 'ES', 'Spain', 'ES B96 402 718', 21, 30, 'Energy', 'facturacion@solmar.example', 2020, 'ES91 2100 •••• 0513 32', 'Carrer de Colón 47, 46004 València', 'es', 5, '#8A3F0C', '50%', 144, 873500, [['VAT miscalculated', 8]]],
+['kale', 'Kaleva Pilvi Oy', 'Helsinki', 'FI', 'Finland', 'FI 2740 1185', 25.5, 21, 'Cloud services', 'laskutus@kalevapilvi.example', 2022, 'FI21 1234 •••• 0007 85', 'Kalevankatu 30, 00100 Helsinki', 'fi', 6, '#1B4F63', '20%', 72, 761800, []],
+['stei', 'Steinbach Präzision GmbH', 'Graz', 'AT', 'Austria', 'ATU 58291 046', 20, 14, 'Machined parts', 'buchhaltung@steinbach.example', 2018, 'AT61 1904 •••• 5732 01', 'Puchstraße 85, 8020 Graz', 'de', 7, '#3B3F46', '0', 203, 1684900, [['Bank details changed', 1], ['Missing PO number', 2]]],
+['lusi', 'Lusitânia Embalagens Lda', 'Porto', 'PT', 'Portugal', 'PT 508 214 663', 23, 30, 'Packaging', 'faturas@lusitania.example', 2021, 'PT50 0002 •••• 1543 28', 'Rua do Freixo 1120, 4300-219 Porto', 'pt', 8, '#1F5148', '20%', 118, 264700, [['Missing VAT ID', 4]]],
+['meri', 'Meridiaan Consulting BV', 'Antwerp', 'BE', 'Belgium', 'BE 0719.482.055', 21, 30, 'Process consulting', 'finance@meridiaan.example', 2024, 'BE68 5390 •••• 7034', 'Mechelsesteenweg 64, 2018 Antwerpen', 'nl', 9, '#4B2340', '50%', 29, 401200, [['VAT treatment', 3]]]
+].map((a) => ({ id: a[0], name: a[1], city: a[2], cc: a[3], country: a[4], vat: a[5], rate: a[6], terms: a[7], cat: a[8], email: a[9], since: a[10], iban: a[11], addr: a[12], lang: a[13], ink: a[15], shape: a[16], count: a[17], spend: a[18], rec: a[19] }));
+const S = Object.fromEntries(SUP.map((s) => [s.id, s]));
+const BUYER = { DE: ['Haldenbrook Deutschland GmbH', 'Lindenallee 8, 50668 Köln'], AT: ['Haldenbrook Austria GmbH', 'Annenstraße 23, 8020 Graz'], FR: ['Haldenbrook France SAS', '17 quai Perrache, 69002 Lyon'], IT: ['Haldenbrook Italia S.r.l.', 'Via Roma 12, 39100 Bolzano'], IE: ['Haldenbrook Ireland Ltd', '5 Mill Lane, Dublin 8'], NL: ['Haldenbrook Nederland B.V.', 'Keizerskade 3, 3011 AA Rotterdam'], BE: ['Haldenbrook Nederland B.V.', 'Keizerskade 3, 3011 AA Rotterdam'], ES: ['Haldenbrook Iberia S.L.', 'Calle Sorní 9, 46004 València'], FI: ['Haldenbrook Finland Oy', 'Mannerheimintie 40, 00100 Helsinki'], PT: ['Haldenbrook Portugal Lda', 'Rua das Flores 88, 4050-262 Porto'] };
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const num = (v) => (typeof v === 'number' ? v : parseFloat(String(v).replace(/[^\d.,-]/g, '').replace(',', '.')) || 0);
+const eur = (n) => '€' + Number(n).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const eur0 = (n) => '€' + Math.round(n).toLocaleString('en-IE');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dfmt = (s) => { if (!s) return 'Missing'; const [y, m, d] = s.split('-'); return +d + ' ' + MON[+m - 1] + ' ' + y; };
+const dshort = (s) => { const [, m, d] = s.split('-'); return +d + ' ' + MON[+m - 1]; };
+const addDays = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const inDays = (d) => (d < 0 ? -d + (d === -1 ? ' day late' : ' days late') : d === 0 ? 'today' : d === 1 ? 'tomorrow' : 'in ' + d + ' days');
+const daysTo = (s) => Math.round((new Date(s + 'T12:00:00Z') - new Date(TODAY + 'T12:00:00Z')) / 864e5);
+
+/* id, supplier, number, date, status, PO, lines, overrides */
+const RAW = [
+[1051, 'vand', '2026-71004', '2026-12-22', 'review', 'PO-7741', [['Kopieerpapier A4 80 g', 180, 4.95], ['Archiefdozen', 60, 3.4]], { conf: { number: 88, po: 71, total: 96 } }],
+[1050, 'kale', 'L-260931', '2026-12-21', 'review', '', [['Varmuuskopiointi Q4', 1, 2640], ['Lisälevytila 2 TB', 4, 118]], { conf: { date: 84, iban: 79 } }],
+[1049, 'lusi', 'FT A/5538', '2026-12-19', 'review', 'PO-7736', [['Etiquetas térmicas', 8000, 0.065], ['Caixas de cartão 60×40×40', 900, 1.92]], { conf: { net: 91, due: 76 } }],
+[1048, 'nord', 'NL-2026-04471', '2026-12-14', 'flagged', 'PO-7718', [['Stückgutfracht Hamburg – München', 6, 412.5], ['Zollabfertigung', 2, 185], ['Treibstoffzuschlag 8 %', 1, 198]], {}],
+[1047, 'bren', 'FT 1182/2026', '2026-12-15', 'flagged', 'PO-7725', [['Supporti in alluminio AL-40', 120, 38.5], ['Guarnizioni industriali', 400, 6.2], ['Trattamento superficiale', 1, 1320]], { net: 8240, tax: 1812.8, total: 10052.8, conf: { net: 94 } }],
+[1046, 'atel', 'FA-2026-0893', '2026-12-16', 'flagged', '', [['Conception packaging printemps', 1, 4800], ['Retouches photo', 24, 65]], { nodue: 1 }],
+[1045, 'solm', 'F26/02214', '2026-12-12', 'flagged', 'PO-7702', [['Suministro eléctrico noviembre (kWh)', 18420, 0.164], ['Potencia contratada', 1, 486]], { tax: 350.69, total: 3857.57 }],
+[1044, 'stei', 'RE-26-3307', '2026-12-15', 'flagged', 'PO-7729', [['CNC-Frästeile Serie K7', 250, 42.8], ['Prüfprotokoll', 1, 350]], { iban: 'LT84 3250 •••• 9016 77', conf: { iban: 98 } }],
+[1043, 'meri', 'MC-2026-0177', '2026-12-10', 'flagged', 'PO-7690', [['Adviesdagen procesinrichting', 9, 1150]], {}],
+[1042, 'lusi', 'FT A/5521', '2026-12-13', 'flagged', 'PO-7711', [['Caixas de cartão 40×30×20', 3000, 0.86], ['Fita de embalagem', 120, 2.45]], { novat: 1 }],
+[1041, 'vand', '2026-70918', '2026-12-09', 'flagged', 'PO-7688', [['Kopieerpapier A4 80 g', 240, 4.95], ['Enveloppen C5', 40, 12.35]], { total: 2035.24 }],
+[1040, 'kest', 'KV-20418', '2026-12-11', 'pending', 'PO-7706', [['Contract review, supplier framework (hours)', 14, 210], ['Compliance workshop', 1, 1600]], {}],
+[1039, 'nord', 'NL-2026-04417', '2026-12-11', 'approved', 'PO-7718', [['Stückgutfracht Hamburg – München', 6, 412.5], ['Zollabfertigung', 2, 185], ['Treibstoffzuschlag 8 %', 1, 198]], {}],
+[1038, 'kale', 'L-260884', '2026-12-08', 'pending', 'PO-7694', [['Pilvipalvelut marraskuu', 1, 7420], ['Tukipalvelu Premium', 1, 1380]], {}],
+[1037, 'bren', 'FT 1169/2026', '2026-12-07', 'pending', 'PO-7683', [['Supporti in alluminio AL-40', 80, 38.5], ['Imballaggio e spedizione', 1, 145]], {}],
+[1036, 'nord', 'NL-2026-04398', '2026-12-04', 'pending', 'PO-7670', [['Lagergebühr November', 1, 2150], ['Kommissionierung', 1460, 0.72]], {}],
+[1035, 'atel', 'FA-2026-0871', '2026-12-03', 'pending', 'PO-7668', [['Illustrations catalogue', 12, 240]], {}],
+[1034, 'stei', 'RE-26-3281', '2026-12-17', 'pending', 'PO-7721', [['Drehteile Edelstahl D12', 640, 18.9]], {}],
+[1033, 'kest', 'KV-20397', '2026-11-30', 'approved', 'PO-7659', [['Data processing agreement review (hours)', 9, 210]], {}],
+[1032, 'solm', 'F26/02107', '2026-11-29', 'correction', 'PO-7640', [['Suministro eléctrico octubre (kWh)', 17380, 0.164], ['Potencia contratada', 1, 486]], {}],
+[1031, 'vand', '2026-70711', '2026-11-27', 'approved', 'PO-7651', [['Toner zwart HK-55', 14, 86.5]], {}],
+[1030, 'bren', 'FT 1127/2026', '2026-11-26', 'paid', 'PO-7644', [['Profili estrusi 6 m', 90, 54.2]], {}],
+[1029, 'lusi', 'FT A/5476', '2026-11-25', 'paid', 'PO-7639', [['Caixas de cartão 60×40×40', 1400, 1.92]], {}],
+[1028, 'nord', 'NL-2026-04309', '2026-11-24', 'paid', 'PO-7633', [['Stückgutfracht Hamburg – Leipzig', 5, 368]], {}],
+[1027, 'meri', 'MC-2026-0161', '2026-11-20', 'rejected', 'PO-7611', [['Adviesdagen procesinrichting', 4, 1150]], {}],
+[1026, 'kale', 'L-260803', '2026-11-18', 'paid', 'PO-7620', [['Pilvipalvelut lokakuu', 1, 7420]], {}]
+];
+const FKEYS = ['supplier', 'vatId', 'number', 'date', 'due', 'po', 'currency', 'net', 'rate', 'tax', 'total', 'iban', 'terms'];
+const FLAB = { supplier: 'Supplier name', vatId: 'Supplier VAT ID', number: 'Invoice number', date: 'Invoice date', due: 'Due date', po: 'PO number', currency: 'Currency', net: 'Net amount', rate: 'VAT rate (%)', tax: 'VAT amount', total: 'Total amount', iban: 'IBAN', terms: 'Payment terms' };
+const mkInv = (r) => {
+const [n, sid, number, date, status, po, L, o] = r, s = S[sid];
+const lines = L.map((l) => ({ desc: l[0], qty: l[1], unit: l[2] }));
+const sum = r2(lines.reduce((a, l) => a + r2(l.qty * l.unit), 0));
+const net = o.net ?? sum, tax = o.tax ?? r2((net * s.rate) / 100), total = o.total ?? r2(net + tax);
+const due = o.nodue ? '' : addDays(date, s.terms);
+const f = { supplier: s.name, vatId: o.novat ? '' : s.vat, number, date, due, po, currency: 'EUR', net, rate: s.rate, tax, total, iban: o.iban ?? s.iban, terms: o.nodue ? '' : s.terms + ' days' };
+const conf = {};
+FKEYS.forEach((k, i) => { conf[k] = f[k] === '' ? 0 : (o.conf && o.conf[k]) || 95 + ((n * 7 + i * 3) % 5); });
+const b = BUYER[s.cc];
+const doc = { lang: s.lang, supplier: s.name, addr: s.addr, mark: s.name[0], ink: s.ink, shape: s.shape, buyer: b[0], baddr: b[1], number, date, due, po, lines, net, rate: s.rate, tax, total, vatId: s.vat, smudge: !!o.novat, iban: f.iban };
+const d = dshort(addDays(date, 1)), d2 = dshort(addDays(date, 2)), d3 = dshort(addDays(date, 4) > TODAY ? TODAY : addDays(date, 4));
+const log = [[d + ', 08:12', 'System', 'Received by email from ' + s.email], [d + ', 08:12', 'InvoiceIQ (simulated AI)', 'Extracted ' + FKEYS.filter((k) => f[k] !== '').length + ' of 13 fields']];
+if (status === 'flagged') log.push([d + ', 08:13', 'InvoiceIQ (simulated AI)', 'Flagged during validation']);
+if (['pending', 'approved', 'paid', 'rejected', 'correction'].includes(status)) log.push([d2 + ', 09:40', 'Jonas Weidner, AP specialist', 'Confirmed extracted data and sent for approval']);
+if (status === 'approved' || status === 'paid') log.push([d3 + ', 14:05', 'Elena Marchetti, Finance manager', 'Approved']);
+if (status === 'paid') log.push([dshort(addDays(date, 9)) + ', 10:30', 'Priya Nair, Treasury', 'Released payment in the banking portal']);
+if (status === 'rejected') log.push([d3 + ', 11:20', 'Elena Marchetti, Finance manager', 'Rejected: days billed were not delivered']);
+if (status === 'correction') log.push([d3 + ', 16:02', 'Elena Marchetti, Finance manager', 'Requested correction: the kWh reading does not match the meter report']);
+const comments = n === 1038 ? [['Jonas Weidner', d2 + ', 09:42', 'Premium support went up from €1,240 to €1,380 this month. The new rate is in the October contract amendment.']] : n === 1034 ? [['Jonas Weidner', d2 + ', 09:44', 'Different bank account from RE-26-3307. This one matches our supplier record.']] : [];
+return { id: 'INV-' + n, n, sid, status, f, conf, ok: {}, lines, doc, log, comments, file: (sid === 'vand' ? 'vanderlinde' : s.name.split(' ')[0]).toLowerCase().normalize('NFD').replace(/[^a-z]/g, '') + '_' + number.replace(/[^\w]+/g, '-') + '.pdf' };
+};
+const ISSUES = () => [
+{ id: 'v1', inv: 'INV-1044', type: 'Supplier', risk: 'high', title: 'Bank details differ from the supplier record', why: 'The IBAN on this invoice is Lithuanian. Steinbach has been paid to the same Austrian account since 2018, and invoice RE-26-3281, dated two days later, still uses it. Changed bank details are a common sign of invoice fraud.', ev: [['IBAN', 'LT84 3250 •••• 9016 77', 'AT61 1904 •••• 5732 01'], ['Country of account', 'Lithuania', 'Austria']], rec: 'Call Steinbach on the number in your supplier record, not the one on this invoice, before anyone approves it.', act: 'reject', al: 'Reject as suspected fraud', alt: 'Verified by phone' },
+{ id: 'v2', inv: 'INV-1048', type: 'Duplicate', risk: 'high', title: 'Likely duplicate of INV-1039', why: 'Same supplier, PO number, three line items and total as INV-1039, which is already approved. Only the invoice number and date changed.', ev: [['Invoice number', 'NL-2026-04471', 'NL-2026-04417'], ['Invoice date', '14 Dec 2026', '11 Dec 2026'], ['PO number', 'PO-7718', 'PO-7718'], ['Total', '€3,621.17', '€3,621.17']], evh: ['This invoice', 'INV-1039'], rec: 'Reject this invoice so the shipment is not paid twice.', act: 'reject', al: 'Reject as duplicate', alt: 'Keep, not a duplicate' },
+{ id: 'v3', inv: 'INV-1047', type: 'Total', risk: 'high', title: 'Subtotal does not match the line items', why: 'The three lines add up to €8,420.00 but the invoice states €8,240.00. Two digits look swapped. VAT and total follow from the wrong figure.', ev: [['Net amount', '€8,240.00', '€8,420.00'], ['VAT 22%', '€1,812.80', '€1,852.40'], ['Total', '€10,052.80', '€10,272.40']], rec: 'Ask Brennero for a corrected invoice. Amounts on a supplier’s invoice should not be changed on your side.', act: 'correction', al: 'Request correction', alt: 'Accept as issued' },
+{ id: 'v4', inv: 'INV-1045', type: 'Tax', risk: 'high', title: 'VAT charged at 10%, invoice says 21%', why: 'The invoice names the 21% standard rate, but the VAT amount equals 10% of the net amount.', ev: [['VAT amount', '€350.69', '€736.44'], ['Total', '€3,857.57', '€4,243.32']], rec: 'Ask Solmar for a corrected invoice. Input VAT may not be deductible while the rate and amount disagree.', act: 'correction', al: 'Request correction', alt: 'Accept as issued' },
+{ id: 'v5', inv: 'INV-1043', type: 'Tax', risk: 'medium', title: 'Belgian VAT on a cross-border service', why: 'A Belgian supplier billed your Dutch entity with 21% VAT. Business services between EU countries are usually invoiced without VAT under the reverse charge.', ev: [['VAT', '€2,173.50', '€0.00, reverse charge'], ['Total', '€12,523.50', '€10,350.00']], rec: 'Ask Meridiaan to reissue without VAT. Check with your tax adviser if the work was tied to a site in Belgium.', act: 'correction', al: 'Request correction', alt: 'Accept as issued' },
+{ id: 'v6', inv: 'INV-1046', type: 'Missing', risk: 'medium', title: 'Due date and PO number are missing', why: 'Neither field appears on the document. Your agreed terms with Atelier Vauclair are 30 days from the invoice date.', ev: [['Due date', 'Not found', '15 Jan 2027'], ['PO number', 'Not found', 'Required over €1,000']], rec: 'Use the agreed 30-day terms for the due date. The approver will still see that the PO number is missing.', act: 'apply', al: 'Set due date to 15 Jan 2027', patch: { due: '2027-01-15', terms: '30 days' }, alt: 'Request from supplier', altAct: 'correction' },
+{ id: 'v7', inv: 'INV-1042', type: 'Missing', risk: 'medium', title: 'Supplier VAT ID is unreadable', why: 'The footer of the scan is smudged. The name, address and IBAN all match your record for Lusitânia Embalagens.', ev: [['VAT ID', 'Unreadable', 'PT 508 214 663']], rec: 'Fill in the VAT ID from the supplier record.', act: 'apply', al: 'Use VAT ID from record', patch: { vatId: 'PT 508 214 663' }, alt: 'Request from supplier', altAct: 'correction' },
+{ id: 'v8', inv: 'INV-1041', type: 'Total', risk: 'low', title: 'Total is €0.02 higher than expected', why: 'Net amount plus VAT gives €2,035.22. The invoice states €2,035.24. Van der Linde rounds each line before adding, which explains the difference.', ev: [['Total', '€2,035.24', '€2,035.22']], rec: 'Accept it. The difference is within your €0.05 rounding tolerance.', act: 'dismiss', al: 'Accept rounding difference', alt: 'Request correction', altAct: 'correction' }
+].map((x) => ({ ...x, open: true }));
+const TYPES = { Duplicate: 'Duplicate invoice', Total: 'Incorrect total', Missing: 'Missing field', Tax: 'Tax inconsistency', Supplier: 'Supplier discrepancy' };
+/* volume, straight-through %, review minutes, value (k EUR), discrepancies by type */
+const HIST = [[212, 31, 6.8, 894, [3, 4, 7, 4, 2]], [238, 34, 6.5, 1012, [3, 4, 8, 5, 2]], [261, 38, 6.1, 1108, [3, 5, 8, 5, 2]], [254, 42, 5.6, 1064, [3, 4, 7, 5, 2]], [283, 46, 5.2, 1221, [3, 4, 8, 5, 2]], [301, 51, 4.7, 1296, [3, 4, 7, 5, 2]], [296, 54, 4.4, 1248, [3, 4, 7, 4, 2]], [274, 55, 4.3, 1157, [3, 4, 6, 5, 1]], [332, 60, 3.8, 1432, [3, 4, 7, 5, 1]], [348, 63, 3.4, 1518, [3, 3, 7, 4, 2]], [367, 66, 3.1, 1604, [2, 4, 6, 5, 2]], [341, 68, 2.9, 1476, [2, 3, 6, 5, 1]]];
+const SAMPLES = [
+['lusitania_dez_scan.png', 1.8, ['lusi', 'FT A/5549', 'PO-7748', [['Película protetora', 60, 14.2]], { conf: { due: 74 } }]],
+['kestrel-vane_KV-20433.pdf', 0.4, ['kest', 'KV-20433', 'PO-7750', [['Lease review (hours)', 6, 210]], {}]],
+['steinbach_foto.jpg', 3.1, null]
+];
+const STAGES = ['Uploading', 'Reading document', 'Extracting fields', 'Checking totals', 'Extracted'];
+
+/* ---------- Service layer: replace each method with a call to your backend ----------
+   extract  -> POST /invoices/:id/extract   (Python service calling the Claude API)
+   validate -> POST /invoices/:id/validate  (rules plus model checks)
+   decide   -> PATCH /invoices/:id          (Supabase row; n8n listens for the change)
+   load     -> GET  /invoices               (Supabase select)                          */
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const api = {
+load: async (fail) => { await wait(650); if (fail) throw new Error('timeout'); return RAW.map(mkInv); },
+validate: async (inv) => { await wait(1100); return mathChecks(inv).filter((c) => !c.ok); },
+decide: async (id, decision) => { await wait(350); return { id, decision }; }
+};
+const mathChecks = (v) => {
+const sum = r2(v.lines.reduce((a, l) => a + r2(num(l.qty) * num(l.unit)), 0)), net = num(v.f.net), tax = num(v.f.tax), tot = num(v.f.total), et = r2((net * num(v.f.rate)) / 100);
+return [{ k: 'Line items add up to net', ok: Math.abs(sum - net) <= TOL + 0.001, d: eur(sum) + ' vs ' + eur(net) }, { k: 'VAT matches the rate', ok: Math.abs(et - tax) <= TOL + 0.001, d: eur(et) + ' vs ' + eur(tax) }, { k: 'Net plus VAT equals total', ok: Math.abs(r2(net + tax) - tot) <= TOL + 0.001, d: eur(net + tax) + ' vs ' + eur(tot) }];
+};
+const ICON = { overview: 'M3 3h6v7H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 12h6v5H3z', upload: 'M10 13V4M6.5 7.5L10 4l3.5 3.5M4 13v3h12v-3', invoices: 'M5 3h7l3 3v11H5zM8 9h4M8 12h4', validation: 'M10 3l6 2.2v4.3c0 3.6-2.5 6-6 7.5-3.500-1.500-6-3.900-6-7.500V5.200zM7.500 10l1.800 1.800 3.200-3.500', approvals: 'M4 10.500l3.500 3.500L16 5.500', suppliers: 'M4 17V6l6-3 6 3v11M4 17h12M8 9h.1M12 9h.1M8 12.500h.1M12 12.500h.1', analytics: 'M3 17h14M5.500 14v-4M10 14V5M14.500 14V8', settings: 'M4 6h7M15 6h1M4 14h1M9 14h7M13 4v4M7 12v4' };
+const NAV = [['overview', 'Overview'], ['upload', 'Upload Invoices'], ['invoices', 'All Invoices'], ['validation', 'AI Validation'], ['approvals', 'Approval Center'], ['suppliers', 'Suppliers'], ['analytics', 'Analytics'], ['settings', 'Settings']];
+const ME = 'Elena Marchetti, Finance manager';
+
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+const scr = (props && props.screen) || 'overview';
+this.root = { current: null };
+this.setRoot = (el) => { this.root.current = el; if (el && !this.ro && typeof ResizeObserver !== 'undefined') { this.ro = new ResizeObserver(() => this.measure()); this.ro.observe(el); this.measure(); } };
+this.setMain = (el) => { this.main = el; };
+this.setDlg = (el) => { if (el && el !== this.dlg) { this.dlg = el; setTimeout(() => { const t = el.querySelector('[data-first]') || el; t.focus && t.focus(); }, 30); } else if (!el) this.dlg = null; };
+this.state = { screen: scr, w: 1440, navOpen: false, loading: false, error: false, demo: 'normal', inv: RAW.map(mkInv), issues: ISSUES(), extra: 0, toasts: [], modal: null, mText: '', mErr: '', mBusy: false, mTick: false, preview: null,
+q: '', qOpen: false, fText: '', fStatus: 'all', fSup: 'all', sort: 'n', dir: -1, page: 0,
+detail: (props && props.invoice) || 'INV-1046', from: 'invoices', focus: '', fs: 10.5, docTab: 'data', busy: false, dErr: '',
+vType: 'all', vOpen: true, vSel: 'v1', vShow: false, aTab: 'pending', aSel: 'INV-1038', aShow: false, comment: '', sSel: 'bren', sShow: false, sText: '', sTab: 'history',
+range: 12, oRange: 12, ups: [], upSel: null, over: false, upErr: '',
+set: { threshold: '10000', second: true, dup: true, totals: true, tax: true, bank: true, tol: '0.05', base: '14', rate: '42' } };
+this.uid = 0; this.next = 1052;
+}
+componentDidMount() { if (this.props.queue) this.queue(this.sampleFiles()); }
+sampleFiles() { return SAMPLES.map((x) => ({ name: x[0], size: x[1], tpl: x[2], fail: !x[2] })); }
+measure() { const el = this.root.current; if (el) { const w = Math.round(el.clientWidth); if (w && w !== this.state.w) this.setState({ w }); } }
+componentWillUnmount() { this.ro && this.ro.disconnect(); clearInterval(this.timer); this.dead = true; }
+set(o) { if (!this.dead) this.setState(o); }
+go(screen, more) {
+this.set({ screen, navOpen: false, qOpen: false, loading: true, focus: '', dErr: '', ...(more || {}) });
+if (this.main) this.main.scrollTop = 0;
+clearTimeout(this.lt); this.lt = setTimeout(() => this.set({ loading: false }), 320);
+}
+open(id, from) { this.go('detail', { detail: id, from: from || this.state.screen, docTab: 'data', preview: null }); }
+toast(msg, kind, undo) { const id = ++this.uid; this.setState((s) => ({ toasts: [...s.toasts.slice(-2), { id, msg, kind: kind || 'ok', undo }] })); setTimeout(() => this.drop(id), undo ? 8000 : 5000); }
+drop(id) { if (!this.dead) this.setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })); }
+snap() { const { inv, issues } = this.state; return () => { this.setState({ inv, issues }); this.toast('Undone'); }; }
+now() { return dshort(TODAY) + ', ' + new Date().toTimeString().slice(0, 5); }
+patch(id, fn) { this.setState((s) => ({ inv: s.inv.map((v) => (v.id === id ? fn(v) : v)) })); }
+logged(v, what, who) { return { ...v, log: [...v.log, [this.now(), who || ME, what]] }; }
+get limit() { return num(this.state.set.threshold); }
+two(v) { return this.state.set.second && num(v.f.total) > this.limit; }
+
+/* ----- decisions ----- */
+ask(kind, ctx) { this.setState({ modal: { kind, ...ctx }, mText: '', mErr: '', mTick: false, mBusy: false }); }
+async confirm() {
+const m = this.state.modal, t = this.state.mText.trim();
+if (m.need && t.length < 4) return this.setState({ mErr: 'Add a short reason so the decision can be traced later.' });
+if (m.tick && !this.state.mTick) return this.setState({ mErr: 'Tick the box to confirm you checked the invoice.' });
+this.setState({ mBusy: true, mErr: '' });
+await api.decide(m.id, m.kind);
+if (this.dead) return;
+const undo = this.snap(), v = this.state.inv.find((x) => x.id === m.id);
+const res = m.issue ? this.state.issues.map((i) => (i.id === m.issue ? { ...i, open: false, how: m.done, note: t } : i)) : this.state.issues;
+let status = v.status, msg = '', line = '';
+if (m.kind === 'approve') { if (this.two(v)) { status = 'second'; line = 'First approval given'; msg = v.id + ' approved. It now waits for Tomasz Reinholt.'; } else { status = 'approved'; line = 'Approved'; msg = v.id + ' approved. Treasury can release the payment.'; } }
+if (m.kind === 'reject') { status = 'rejected'; line = 'Rejected: ' + t; msg = v.id + ' rejected'; }
+if (m.kind === 'correction') { status = 'correction'; line = 'Requested correction: ' + t; msg = 'Correction request recorded for ' + v.id; }
+if (m.kind === 'apply' || m.kind === 'dismiss') { const left = res.some((i) => i.inv === m.id && i.open); status = left ? v.status : 'pending'; line = m.done + (t ? ': ' + t : ''); msg = left ? 'Issue resolved' : 'Issue resolved. ' + v.id + ' moved to approval.'; }
+if (m.kind === 'approve' && t) line += ': ' + t;
+const closing = ['reject', 'correction'].includes(m.kind) ? res.map((i) => (i.inv === m.id && i.open ? { ...i, open: false, how: m.kind === 'reject' ? 'Invoice rejected' : 'Correction requested' } : i)) : res;
+this.setState((s) => ({ issues: closing, inv: s.inv.map((x) => (x.id === m.id ? this.logged({ ...x, status, f: { ...x.f, ...(m.patch || {}) }, ok: { ...x.ok, ...Object.fromEntries(Object.keys(m.patch || {}).map((k) => [k, true])) } }, line) : x)), modal: null, mBusy: false }));
+if (m.issue) { const nx = closing.find((i) => i.open); this.setState({ vSel: nx ? nx.id : m.issue, vShow: false }); }
+if (this.state.screen === 'approvals' && !m.issue) { const nx = this.state.inv.filter((x) => x.status === 'pending' && x.id !== m.id).sort((a, b) => (a.f.due < b.f.due ? -1 : 1))[0]; this.setState({ aSel: nx ? nx.id : null, aShow: false }); }
+this.toast(msg, 'ok', undo);
+}
+askIssue(i, which) {
+const alt = which === 'alt', act = alt ? i.altAct || 'dismiss' : i.act, label = alt ? i.alt : i.al;
+const need = act === 'reject' || act === 'correction' || (alt && act === 'dismiss');
+this.ask(act, { id: i.inv, issue: i.id, title: label, need, patch: act === 'apply' ? i.patch : null, done: label, go: label });
+if (!alt && need) this.setState({ mText: { reject: i.type === 'Duplicate' ? 'Duplicate of INV-1039' : 'Bank details do not match the supplier record', correction: i.type === 'Total' ? 'Subtotal does not match the line items. Please reissue.' : i.type === 'Missing' ? 'Please reissue with the missing details.' : 'VAT is not correct on this invoice. Please reissue.' }[act] });
+}
+async sendOn(v) {
+const miss = ['supplier', 'vatId', 'number', 'date', 'due', 'total', 'iban'].filter((k) => String(v.f[k]).trim() === '');
+if (miss.length) return this.setState({ dErr: 'Fill in ' + miss.map((k) => FLAB[k].toLowerCase()).join(' and ') + ' first.', docTab: 'data' });
+this.setState({ busy: true, dErr: '' });
+const b = this.state.set, bad = (await api.validate(v)).filter((c) => (c.k.includes('VAT matches') ? b.tax : b.totals));
+if (b.bank && v.f.iban !== S[v.sid].iban) bad.push({ k: 'IBAN matches the supplier record', d: S[v.sid].iban + ' vs ' + v.f.iban });
+const twin = b.dup && this.state.inv.find((x) => x.id !== v.id && x.sid === v.sid && x.status !== 'rejected' && (x.f.number === v.f.number || (v.f.po && x.f.po === v.f.po && num(x.f.total) === num(v.f.total))));
+if (twin) bad.push({ k: 'No matching invoice on file', d: 'None vs ' + twin.id });
+if (this.dead) return;
+if (bad.length) {
+const id = 'x' + ++this.uid;
+this.setState((s) => ({ busy: false, issues: [{ id, inv: v.id, type: bad[0].k.includes('VAT matches') ? 'Tax' : bad[0].k.includes('IBAN') ? 'Supplier' : bad[0].k.includes('on file') ? 'Duplicate' : 'Total', risk: 'high', open: true, title: bad[0].k + ': check failed', why: 'The confirmed data no longer adds up. Compare it with the original document.', ev: bad.map((b) => [b.k, b.d.split(' vs ')[1], b.d.split(' vs ')[0]]), rec: 'Correct the extracted data if it was misread, or ask the supplier for a new invoice.', act: 'correction', al: 'Request correction', alt: 'Accept as issued' }, ...s.issues.filter((i) => !(i.inv === v.id && i.open))], inv: s.inv.map((x) => (x.id === v.id ? this.logged({ ...x, status: 'flagged' }, 'Flagged during validation', 'InvoiceIQ (simulated AI)') : x)), vSel: id }));
+return this.toast('Validation found a problem with ' + v.id, 'err');
+}
+const undo = this.snap();
+this.patch(v.id, (x) => this.logged({ ...x, status: 'pending' }, 'Confirmed extracted data and sent for approval'));
+this.setState({ busy: false, aSel: v.id });
+this.toast(v.id + ' passed validation and is waiting for approval', 'ok', undo);
+}
+
+/* ----- upload queue ----- */
+addFiles(list) {
+const files = Array.from(list || []), good = [], bad = [];
+files.forEach((f) => (/\.(pdf|png|jpe?g)$/i.test(f.name) && f.size <= 20 * 1048576 ? good : bad).push(f));
+this.setState({ over: false, upErr: bad.length ? bad.map((f) => f.name).join(', ') + ' could not be added. Use PDF, PNG or JPG up to 20 MB.' : '' });
+if (good.length) this.queue(good.map((f) => ({ name: f.name, size: f.size / 1048576, own: true, url: /\.pdf$/i.test(f.name) ? '' : URL.createObjectURL(f) })));
+}
+queue(items) {
+const add = items.map((x) => ({ id: 'u' + ++this.uid, stage: 0, pct: 0, ...x }));
+this.setState((s) => ({ ups: [...add, ...s.ups], upSel: add[0].id }));
+if (!this.timer) this.timer = setInterval(() => this.tick(), 160);
+}
+tick() {
+const s = this.state; let born = [];
+const ups = s.ups.map((u) => {
+if (u.stage >= 4 || u.err) return u;
+const pct = u.pct + (u.stage === 0 ? 14 + (u.id.length * 7 + this.uid) % 9 : 9 + (Number(u.id.slice(1)) % 4) * 2);
+if (pct < 100) return { ...u, pct };
+if (u.stage === 1 && u.fail) return { ...u, pct: 100, err: 'The photo is too blurred to read. Retake it or try again.' };
+if (u.stage < 3) return { ...u, stage: u.stage + 1, pct: 0 };
+const n = this.next++, t = u.tpl || ['nord', 'NL-2026-0' + (4480 + n - 1052), 'PO-77' + (52 + (n % 40)), [['Stückgutfracht Hamburg – Köln', 3, 366], ['Palettentausch', 12, 9.5]], { conf: { po: 72, due: 86 } }];
+const inv = mkInv([n, t[0], t[1], '2026-12-27', 'review', t[2], t[3], t[4]]);
+inv.file = u.name; inv.log = [[this.now(), ME, 'Uploaded ' + u.name], [this.now(), 'InvoiceIQ (simulated AI)', 'Extracted 13 of 13 fields']];
+born.push(inv);
+return { ...u, stage: 4, pct: 100, inv: inv.id };
+});
+this.set({ ups, inv: [...born.reverse(), ...s.inv], extra: s.extra + born.length });
+born.forEach((b) => this.toast(b.id + ' extracted and ready for review'));
+if (!ups.some((u) => u.stage < 4 && !u.err)) { clearInterval(this.timer); this.timer = null; }
+}
+
+/* ----- demonstration states ----- */
+async demo(mode) {
+if (mode === 'empty') { this.setState({ inv: [], issues: [], ups: [], demo: 'empty', aSel: null }); this.go('overview'); return; }
+this.setState({ loading: true, screen: 'overview', error: false }); clearTimeout(this.lt);
+try { const inv = await api.load(mode === 'error'); this.set({ inv, issues: ISSUES(), ups: [], extra: 0, demo: 'normal', loading: false, vSel: 'v1', aSel: 'INV-1038' }); this.toast('Demo data restored'); }
+catch (e) { this.set({ loading: false, error: true }); }
+}
+
+/* ----- view models ----- */
+rowVM(v) { const s = S[v.sid], d = v.f.due ? daysTo(v.f.due) : null, vals = Object.values(v.conf), closed = ['paid', 'rejected', 'approved'].includes(v.status); const conf = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length); return { id: v.id, number: v.f.number, supplier: s.name, place: s.city + ', ' + s.cc, date: dfmt(v.f.date), dueM: v.f.due ? 'due ' + dfmt(v.f.due) : 'no due date', due: v.f.due ? dfmt(v.f.due) : 'Missing', dueNote: v.f.due && !closed ? inDays(d) : '', dueC: !v.f.due || (d <= 3 && !closed) ? '#855000' : '#5A6582', total: eur(num(v.f.total)), conf, status: v.status, open: () => this.open(v.id), peek: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setState({ preview: v.id }); } }; }
+stats(n) {
+const h = HIST.map((r, i) => ({ m: MON[i], v: r[0] + (i === 11 ? this.state.extra : 0), auto: r[1], min: r[2], val: r[3], t: r[4], disc: r[4].reduce((a, b) => a + b, 0) })).slice(-n);
+const sum = (f) => h.reduce((a, r) => a + f(r), 0), vol = sum((r) => r.v), base = num(this.state.set.base), min = sum((r) => r.v * r.min) / vol;
+const hrs = Math.max(0, sum((r) => (r.v * (base - r.min)) / 60));
+return { h, vol, val: sum((r) => r.val), min, hrs, disc: sum((r) => r.disc), auto: sum((r) => (r.v * r.auto) / 100) / vol * 100, save: hrs * num(this.state.set.rate), types: [0, 1, 2, 3, 4].map((k) => sum((r) => r.t[k])), bars: h.map((r) => { const a = Math.round((r.v * r.auto) / 100); return { label: r.m, a, b: r.v - a }; }) };
+}
+ranges(key, list) { return list.map((n) => ({ label: n + ' months', on: this.state[key] === n, cls: this.state[key] === n ? 'seg on' : 'seg', pick: () => this.setState({ [key]: n }) })); }
+overview() {
+const s = this.state, st = this.stats(s.oRange), open = s.issues.filter((i) => i.open), pend = s.inv.filter((v) => v.status === 'pending');
+const all = [['pending', 'Pending approval', '#1D2C5E'], ['flagged', 'Flagged', '#C2503F'], ['review', 'Needs review', '#7C81E4'], ['second', 'Second approval', '#4A5FA5'], ['correction', 'Correction requested', '#D9A441'], ['approved', 'Approved', '#2F8573'], ['paid', 'Paid', '#A9B3CA'], ['rejected', 'Rejected', '#D3D8E4']];
+const N = s.inv.length || 1;
+const dist = all.map((a) => { const c = s.inv.filter((v) => v.status === a[0]).length; return { label: a[1], c, color: a[2], grow: c, pct: Math.round((c / N) * 100) + '%', pick: () => this.go('invoices', { fStatus: a[0], fText: '', fSup: 'all', page: 0 }) }; }).filter((d) => d.c);
+const soon = s.inv.filter((v) => ['pending', 'second', 'flagged', 'review'].includes(v.status) && v.f.due && daysTo(v.f.due) <= 10);
+const bank = open.find((i) => i.id === 'v1'), dup = open.find((i) => i.id === 'v2');
+const ins = [];
+if (bank) ins.push({ t: 'Hold INV-1044 until someone calls Steinbach', b: 'Its bank account changed to one in Lithuania. €13,260.00 is at stake.', a: 'Review issue', go: () => this.go('validation', { vSel: 'v1', vOpen: true, vType: 'all', vShow: true }) });
+if (dup) ins.push({ t: 'Nordhafen billed the same shipment twice', b: 'Rejecting INV-1048 avoids a second payment of €3,621.17.', a: 'Compare both', go: () => this.go('validation', { vSel: 'v2', vOpen: true, vType: 'all', vShow: true }) });
+if (soon.length) ins.push({ t: soon.length + (soon.length === 1 ? ' invoice is' : ' invoices are') + ' due by ' + dshort(addDays(TODAY, 10)) + ' without final approval', b: 'Together they come to ' + eur(soon.reduce((a, v) => a + num(v.f.total), 0)) + '.', a: 'Open approvals', go: () => this.go('approvals', { aTab: 'pending' }) });
+ins.push({ t: 'Solmar has had VAT errors on 8 invoices this year', b: 'A shared template check with their billing team could stop most of them.', a: 'View supplier', go: () => this.go('suppliers', { sSel: 'solm', sShow: true, sTab: 'issues' }) });
+const act = s.inv.flatMap((v) => v.log.slice(-1).map((l) => ({ l, v }))).sort((a, b) => { const k = (x) => { const m = x.l[0].match(/(\d+) (\w+), (\d+):(\d+)/); return MON.indexOf(m[2]) * 1e6 + m[1] * 1e4 + m[3] * 100 + +m[4]; }; return k(b) - k(a); }).slice(0, 6).map(({ l, v }) => ({ when: l[0], who: l[1], what: l[2], id: v.id, ai: l[1].includes('AI'), dot: l[1].includes('AI') ? 'dot ai' : 'dot', open: () => this.open(v.id) }));
+return { ranges: this.ranges('oRange', [6, 12]), bars: st.bars, dist, count: s.inv.length, ins: ins.slice(0, 4), act,
+kpi: [
+{ k: 'Total invoice value', v: '€' + (st.val / 1000).toFixed(2) + 'M', n: 'Last ' + s.oRange + ' months', go: () => this.go('analytics') },
+{ k: 'Invoices processed', v: st.vol.toLocaleString('en-IE'), n: 'Last ' + s.oRange + ' months', go: () => this.go('invoices', { fStatus: 'all' }) },
+{ k: 'Pending approvals', v: String(pend.length), n: eur0(pend.reduce((a, v) => a + num(v.f.total), 0)) + ' waiting', go: () => this.go('approvals', { aTab: 'pending' }) },
+{ k: 'Flagged discrepancies', v: String(open.length), n: open.filter((i) => i.risk === 'high').length + ' high risk', go: () => this.go('validation', { vOpen: true }) },
+{ k: 'Hours saved', v: Math.round(st.hrs).toLocaleString('en-IE'), n: 'Estimate', go: () => this.go('analytics') }] };
+}
+upload() {
+const s = this.state, sel = s.ups.find((u) => u.id === s.upSel), inv = sel && sel.inv && s.inv.find((v) => v.id === sel.inv);
+return { err: s.upErr, over: s.over ? 'drop over' : 'drop', has: s.ups.length > 0, none: !s.ups.length,
+dragOver: (e) => { e.preventDefault(); if (!s.over) this.setState({ over: true }); }, leave: () => this.setState({ over: false }), drop: (e) => { e.preventDefault(); this.addFiles(e.dataTransfer.files); }, pick: (e) => { this.addFiles(e.target.files); e.target.value = ''; },
+samples: () => { this.setState({ upErr: '' }); this.queue(this.sampleFiles()); },
+rows: s.ups.map((u) => ({ ...u, sz: u.size < 0.1 ? Math.max(1, Math.round(u.size * 1024)) + ' KB' : u.size.toFixed(1) + ' MB', ext: u.name.split('.').pop().toUpperCase(), label: u.err ? 'Failed' : STAGES[u.stage], cls: u.id === s.upSel ? 'uprow on' : 'uprow', w: (u.stage === 0 ? u.pct * 0.4 : Math.min(100, 40 + (u.stage - 1) * 20 + u.pct * 0.2)).toFixed(0), bar: u.err ? '#B3372B' : u.stage === 4 ? '#0B6353' : '#4A4FD8', done: u.stage === 4, busy: u.stage < 4 && !u.err, pick: () => this.setState({ upSel: u.id }), retry: () => { this.setState((z) => ({ ups: z.ups.map((x) => (x.id === u.id ? { ...x, err: '', fail: false, stage: 1, pct: 0 } : x)), upSel: u.id })); if (!this.timer) this.timer = setInterval(() => this.tick(), 160); }, open: () => this.open(u.inv, 'upload') })),
+sel: sel ? { name: sel.name, img: sel.url, hasImg: !!sel.url, doc: inv ? inv.doc : null, hasDoc: !!inv && !sel.url, wait: !inv && !sel.url, waitT: sel.err ? 'No preview' : sel.stage < 1 ? 'Uploading' : 'Reading the document', own: !!sel.own && !!inv, inv: !!inv, open: () => this.open(sel.inv, 'upload'), steps: STAGES.slice(0, 4).map((t, i) => { const d = sel.stage > i, a = sel.stage === i; return { t, st: sel.err && a ? 'Failed' : d ? 'Done' : a ? 'In progress' : 'Waiting', c: sel.err && a ? '#A32A1F' : d ? '#0B6353' : a ? '#3A3FB8' : '#5A6582', tick: sel.err && a ? 'tk bad' : d ? 'tk done' : a ? 'tk now' : 'tk' }; }), found: inv ? [['Supplier', inv.f.supplier], ['Invoice number', inv.f.number], ['Total', eur(num(inv.f.total))]].map((x) => ({ k: x[0], v: x[1] })) : [] } : null,
+hasSel: !!sel, recent: s.inv.slice(0, 4).map((v) => ({ ...this.rowVM(v), file: v.file })), hasRecent: s.inv.length > 0 };
+}
+invoices() {
+const s = this.state, t = s.fText.toLowerCase().trim();
+const base = s.inv.filter((v) => (s.fSup === 'all' || v.sid === s.fSup) && (!t || (v.id + ' ' + v.f.number + ' ' + S[v.sid].name + ' ' + v.f.po + ' ' + v.f.total).toLowerCase().includes(t)));
+const key = { n: (v) => v.n, supplier: (v) => S[v.sid].name, date: (v) => v.f.date, due: (v) => v.f.due || '9', total: (v) => num(v.f.total) }[s.sort];
+const list = base.filter((v) => s.fStatus === 'all' || v.status === s.fStatus).sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * s.dir; });
+const per = 10, pages = Math.max(1, Math.ceil(list.length / per)), pg = Math.min(s.page, pages - 1);
+const so = (k) => ({ go: () => this.setState({ sort: k, dir: s.sort === k ? -s.dir : k === 'supplier' ? 1 : -1, page: 0 }), a: s.sort === k ? (s.dir > 0 ? '↑' : '↓') : '' });
+return { text: s.fText, onText: (e) => this.setState({ fText: e.target.value, page: 0 }), sup: s.fSup, onSup: (e) => this.setState({ fSup: e.target.value, page: 0 }),
+tabs: [['all', 'All'], ['review', 'Needs review'], ['flagged', 'Flagged'], ['pending', 'Pending approval'], ['second', 'Second approval'], ['correction', 'Correction'], ['approved', 'Approved'], ['paid', 'Paid'], ['rejected', 'Rejected']].map((x) => ({ label: x[1], c: base.filter((v) => x[0] === 'all' || v.status === x[0]).length, cls: s.fStatus === x[0] ? 'tab on' : 'tab', on: s.fStatus === x[0], pick: () => this.setState({ fStatus: x[0], page: 0 }) })).filter((x) => x.c || x.on || x.label === 'All'),
+rows: list.slice(pg * per, pg * per + per).map((v) => this.rowVM(v)), has: list.length > 0, none: !list.length, clear: () => (s.inv.length ? this.setState({ fText: '', fStatus: 'all', fSup: 'all', page: 0 }) : this.go('upload')), et: s.inv.length ? 'No invoices match' : 'No invoices yet', eb: s.inv.length ? 'Try a different supplier or clear the filters.' : 'Upload your first invoice to see it here.', ea: s.inv.length ? 'Clear filters' : 'Upload invoices',
+so: { n: so('n'), supplier: so('supplier'), date: so('date'), due: so('due'), total: so('total') }, info: list.length ? pg * per + 1 + '–' + Math.min(list.length, pg * per + per) + ' of ' + list.length : '', sum: eur(list.reduce((a, v) => a + num(v.f.total), 0)), prev: () => this.setState({ page: Math.max(0, pg - 1) }), next: () => this.setState({ page: Math.min(pages - 1, pg + 1) }), noPrev: pg === 0, noNext: pg >= pages - 1 };
+}
+detail() {
+const s = this.state, v = s.inv.find((x) => x.id === s.detail) || s.inv[0]; if (!v) return { none: true };
+const ro = !['review', 'flagged'].includes(v.status), iss = s.issues.filter((i) => i.inv === v.id && i.open), ix = s.inv.indexOf(v);
+const fld = (k) => { const miss = String(v.f[k]).trim() === '', c = v.conf[k], ok = !!v.ok[k], low = !ro && !ok && !miss && c < 90; const money = ['net', 'tax', 'total'].includes(k); return { k, id: 'f-' + k, label: FLAB[k], type: k === 'date' || k === 'due' ? 'date' : 'text', value: money && typeof v.f[k] === 'number' ? v.f[k].toFixed(2) : String(v.f[k]), conf: miss ? 0 : c, ok: ok && !miss, ro, can: !ro && !ok && !miss, cls: 'fld' + (miss ? ' miss' : low ? ' low' : '') + (ok && !miss ? ' ok' : '') + (s.focus === k ? ' foc' : ''), miss, note: miss ? (k === 'po' ? 'Not on the document. The approver will see this.' : 'Not found on the document. Enter it by hand.') : low ? 'Hard to read. Compare with the original.' : '', change: (e) => { const val = e.target.value; this.patch(v.id, (x) => ({ ...x, f: { ...x.f, [k]: val }, ok: { ...x.ok, [k]: true } })); this.setState({ dErr: '' }); }, focus: () => this.setState({ focus: k }), yes: () => this.patch(v.id, (x) => ({ ...x, ok: { ...x.ok, [k]: true } })) }; };
+const need = FKEYS.filter((k) => !v.ok[k] && (String(v.f[k]).trim() === '' || v.conf[k] < 90)).length, left = FKEYS.filter((k) => !v.ok[k] && String(v.f[k]).trim() !== '').length;
+const go2 = { review: ['Validate and send for approval', () => this.sendOn(v)], flagged: iss.length ? ['Resolve ' + (iss.length === 1 ? 'issue' : iss.length + ' issues'), () => this.go('validation', { vSel: iss[0].id, vOpen: true, vType: 'all', vShow: true })] : ['Validate and send for approval', () => this.sendOn(v)], pending: ['Open in Approval Center', () => this.go('approvals', { aSel: v.id, aTab: 'pending', aShow: true })] }[v.status] || ['View approval history', () => this.go('approvals', { aSel: v.id, aTab: v.status === 'second' ? 'pending' : 'history', aShow: true })];
+return { id: v.id, number: v.f.number, supplier: S[v.sid].name, status: v.status, file: v.file, doc: v.doc, fs: s.w < 860 ? s.fs * 0.64 : s.fs, focusDoc: s.focus, zin: () => this.setState({ fs: Math.min(16, s.fs + 1) }), zout: () => this.setState({ fs: Math.max(7, s.fs - 1) }), zl: Math.round((s.fs / 10.5) * 100) + '%',
+groups: [['Supplier', ['supplier', 'vatId']], ['Document', ['number', 'date', 'due', 'po']], ['Amounts', ['currency', 'net', 'rate', 'tax', 'total']], ['Payment details', ['iban', 'terms']]].map((g) => ({ t: g[0], f: g[1].map(fld) })),
+lines: v.lines.map((l, i) => { const up = (key) => (e) => { const val = e.target.value; this.patch(v.id, (x) => ({ ...x, lines: x.lines.map((y, j) => (j === i ? { ...y, [key]: val } : y)) })); }; return { desc: l.desc, qty: String(l.qty), unit: String(l.unit), amt: eur(num(l.qty) * num(l.unit)), ro, cd: up('desc'), cq: up('qty'), cu: up('unit'), foc: () => this.setState({ focus: 'lines' }), n: i + 1 }; }),
+checks: mathChecks(v).map((c) => ({ ...c, bad: !c.ok, cls: c.ok ? 'tk done' : 'tk bad' })), need: ro ? 'Sent on after review' : need ? need + (need === 1 ? ' field needs' : ' fields need') + ' your attention' : 'All fields are ready', needC: ro ? '#4A5675' : need ? '#855000' : '#0B6353', canAll: !ro && left > 0, all: () => { this.patch(v.id, (x) => ({ ...x, ok: Object.fromEntries(FKEYS.filter((k) => x.ok[k] || (String(x.f[k]).trim() !== '' && x.conf[k] >= 90)).map((k) => [k, true])) })); this.toast('High-confidence fields confirmed'); },
+ro, roT: 'This invoice has already been sent on, so its data is locked.', hasIss: iss.length > 0, iss: iss.map((i) => ({ t: i.title, go: () => this.go('validation', { vSel: i.id, vOpen: true, vType: 'all', vShow: true }) })), err: s.dErr, act: s.busy ? 'Validating…' : go2[0], go: go2[1], busy: s.busy,
+back: () => this.go(s.from === 'detail' ? 'invoices' : s.from), backL: (NAV.find((n) => n[0] === s.from) || NAV[2])[1], prev: () => this.open(s.inv[Math.max(0, ix - 1)].id, s.from), next: () => this.open(s.inv[Math.min(s.inv.length - 1, ix + 1)].id, s.from), noPrev: ix <= 0, noNext: ix >= s.inv.length - 1,
+tabs: [['doc', 'Original'], ['data', 'Extracted data']].map((t) => ({ label: t[1], on: s.docTab === t[0], cls: s.docTab === t[0] ? 'seg on' : 'seg', pick: () => this.setState({ docTab: t[0] }) })), paneD: s.docTab === 'doc' ? 'pane docpane show' : 'pane docpane', paneF: s.docTab === 'data' ? 'pane show' : 'pane' };
+}
+validation() {
+const s = this.state, pool = s.issues.filter((i) => i.open === s.vOpen), W = { high: 0, medium: 1, low: 2 };
+const list = pool.filter((i) => s.vType === 'all' || i.type === s.vType).sort((a, b) => W[a.risk] - W[b.risk]);
+const i = list.find((x) => x.id === s.vSel) || list[0], v = i && s.inv.find((x) => x.id === i.inv);
+const opn = s.issues.filter((x) => x.open), risk = opn.map((x) => x.inv).filter((x, k, a) => a.indexOf(x) === k).reduce((a, id) => a + num((s.inv.find((z) => z.id === id) || { f: { total: 0 } }).f.total), 0);
+return { cls: 'md' + (s.vShow ? ' showd' : ''), back: () => this.setState({ vShow: false }), sum: opn.length ? opn.length + ' open issues on invoices worth ' + eur(risk) : 'No open issues',
+view: [[true, 'Open', opn.length], [false, 'Resolved', s.issues.length - opn.length]].map((x) => ({ label: x[1] + ' ' + x[2], on: s.vOpen === x[0], cls: s.vOpen === x[0] ? 'seg on' : 'seg', pick: () => this.setState({ vOpen: x[0], vType: 'all' }) })),
+types: [['all', 'All types'], ...Object.entries(TYPES)].map((x) => ({ label: x[1], c: pool.filter((p) => x[0] === 'all' || p.type === x[0]).length, on: s.vType === x[0], cls: s.vType === x[0] ? 'tab on' : 'tab', pick: () => this.setState({ vType: x[0] }) })),
+rows: list.map((x) => { const y = s.inv.find((z) => z.id === x.inv); return { title: x.title, meta: x.inv + ' · ' + (y ? S[y.sid].name : ''), amt: y ? eur(num(y.f.total)) : '', risk: x.risk, cls: i && i.id === x.id ? 'lrow on' : 'lrow', pick: () => this.setState({ vSel: x.id, vShow: true }) }; }), has: list.length > 0, none: !list.length, et: s.vOpen ? 'Nothing left to review' : 'No resolved issues yet', eb: s.vOpen ? 'Every flagged issue has a decision.' : 'Issues you resolve appear here with the reason.',
+d: i && v ? { title: i.title, type: TYPES[i.type], risk: i.risk, why: i.why, ev: i.ev.map((e) => ({ k: e[0], a: e[1], b: e[2] })), h1: i.evh ? i.evh[0] : 'On the invoice', h2: i.evh ? i.evh[1] : 'Expected', rec: i.rec, open: i.open, shut: !i.open, how: i.how, note: i.note, hasNote: !!i.note, al: i.al, alt: i.alt, go: () => this.askIssue(i), goAlt: () => this.askIssue(i, 'alt'), inv: v.id, supplier: S[v.sid].name, total: eur(num(v.f.total)), due: dfmt(v.f.due), view: () => this.open(v.id), peek: () => this.setState({ preview: v.id }), main: i.act === 'reject' ? 'btn danger' : 'btn pri' } : null };
+}
+approvals() {
+const s = this.state, P = ['pending', 'second'], H = ['approved', 'paid', 'rejected', 'correction'], list = s.inv.filter((v) => (s.aTab === 'pending' ? P : H).includes(v.status)).sort((a, b) => (a.f.due < b.f.due ? -1 : 1));
+const v = list.find((x) => x.id === s.aSel) || list[0];
+let d = null;
+if (v) {
+const two = this.two(v) || v.status === 'second', st = v.status, mine = st === 'pending', out = st === 'rejected' || st === 'correction', fin = st === 'approved' || st === 'paid';
+const steps = [['Extracted', 'Simulated AI', 'done'], ['Validated', 'Rules and reviewer', 'done'], ['Finance manager', 'Elena Marchetti', mine ? 'now' : out ? 'bad' : 'done']];
+if (two) steps.push(['CFO', 'Tomasz Reinholt', st === 'second' ? 'now' : fin ? 'done' : '']);
+steps.push(['Payment release', 'Treasury, outside InvoiceIQ', st === 'paid' ? 'done' : st === 'approved' ? 'now' : '']);
+const match = v.f.iban === S[v.sid].iban, dd = v.f.due ? daysTo(v.f.due) : 0;
+d = { id: v.id, supplier: S[v.sid].name, number: v.f.number, total: eur(num(v.f.total)), status: st, due: dfmt(v.f.due), dueN: st === 'pending' || st === 'second' ? inDays(dd) : '', net: eur(num(v.f.net)), tax: eur(num(v.f.tax)) + ' (' + v.f.rate + '%)', po: v.f.po || 'Missing', iban: v.f.iban,
+steps: steps.map((x) => ({ t: x[0], w: x[1], cls: 'tk ' + x[2], c: x[2] === 'now' ? '#3A3FB8' : x[2] ? '#0F1A38' : '#5A6582' })),
+checks: [[match, match ? 'IBAN matches the supplier record' : 'IBAN differs from the supplier record'], [!!v.f.po, v.f.po ? 'Matched to ' + v.f.po : 'No PO number on the invoice'], [mathChecks(v).every((c) => c.ok), mathChecks(v).every((c) => c.ok) ? 'Amounts and VAT add up' : 'Amounts or VAT do not add up'], [true, two ? 'Over ' + eur0(this.limit) + ', so two people must approve' : 'One approval is enough under ' + eur0(this.limit)]].map((c) => ({ t: c[1], cls: c[0] ? 'tk done' : 'tk warn' })),
+mine, second: st === 'second', log: [...v.log].reverse().map((l) => ({ when: l[0], who: l[1], what: l[2], dot: l[1].includes('AI') || l[1] === 'System' ? 'dot ai' : 'dot' })), com: v.comments.map((c) => ({ who: c[0], when: c[1], t: c[2], in: c[0].split(' ').map((z) => z[0]).join('') })), noCom: !v.comments.length,
+approve: () => this.ask('approve', { id: v.id, title: 'Approve ' + v.id + '?', go: 'Approve invoice', tick: true, sum: true }), reject: () => this.ask('reject', { id: v.id, title: 'Reject ' + v.id + '?', go: 'Reject invoice', need: true }), fix: () => this.ask('correction', { id: v.id, title: 'Request a correction for ' + v.id, go: 'Record request', need: true }), peek: () => this.setState({ preview: v.id }), view: () => this.open(v.id),
+remind: () => { this.patch(v.id, (x) => this.logged(x, 'Reminder noted for Tomasz Reinholt')); this.toast('Reminder recorded. The demo does not send messages.'); } };
+}
+return { cls: 'md' + (s.aShow ? ' showd' : ''), back: () => this.setState({ aShow: false }), sum: list.length + (list.length === 1 ? ' invoice, ' : ' invoices, ') + eur(list.reduce((a, x) => a + num(x.f.total), 0)),
+view: [['pending', 'Waiting', P], ['history', 'History', H]].map((x) => ({ label: x[1] + ' ' + s.inv.filter((z) => x[2].includes(z.status)).length, on: s.aTab === x[0], cls: s.aTab === x[0] ? 'seg on' : 'seg', pick: () => this.setState({ aTab: x[0], aSel: null }) })),
+rows: list.map((x) => { const n = x.f.due ? daysTo(x.f.due) : 0; return { title: S[x.sid].name, meta: x.id + ' · ' + (s.aTab === 'pending' ? 'due ' + dshort(x.f.due) : dfmt(x.f.date)), late: s.aTab === 'pending' && n <= 3, amt: eur(num(x.f.total)), status: x.status, cls: v && v.id === x.id ? 'lrow on' : 'lrow', pick: () => this.setState({ aSel: x.id, aShow: true, comment: '' }) }; }), has: list.length > 0, none: !list.length, et: s.aTab === 'pending' ? 'No invoices waiting for approval' : 'No decisions yet', eb: s.aTab === 'pending' ? 'New ones appear here once they pass validation.' : 'Approved, rejected and returned invoices appear here.', d,
+comment: s.comment, onComment: (e) => this.setState({ comment: e.target.value }), noSend: !s.comment.trim(), send: () => { const t = s.comment.trim(); if (!t || !v) return; this.patch(v.id, (x) => ({ ...x, comments: [...x.comments, ['Elena Marchetti', this.now(), t]] })); this.setState({ comment: '' }); } };
+}
+suppliers() {
+const s = this.state, t = s.sText.toLowerCase(), out = (id) => s.inv.filter((v) => v.sid === id && !['paid', 'rejected'].includes(v.status)).reduce((a, v) => a + num(v.f.total), 0);
+const list = SUP.filter((x) => (x.name + x.city + x.country + x.cat).toLowerCase().includes(t)).sort((a, b) => out(b.id) - out(a.id)), x = list.find((y) => y.id === s.sSel) || list[0];
+const h = x ? s.inv.filter((v) => v.sid === x.id) : [], rt = x ? x.rec.reduce((a, r) => a + r[1], 0) : 0, op = x ? s.issues.filter((i) => i.open && h.some((v) => v.id === i.inv)) : [];
+return { cls: 'md' + (s.sShow ? ' showd' : ''), back: () => this.setState({ sShow: false }), text: s.sText, onText: (e) => this.setState({ sText: e.target.value }), sum: 'Your ' + SUP.length + ' largest suppliers, ' + eur(SUP.reduce((a, y) => a + out(y.id), 0)) + ' outstanding',
+rows: list.map((y) => ({ title: y.name, meta: y.city + ', ' + y.country, amt: eur(out(y.id)), ink: y.ink, shape: y.shape === '0' ? '4px' : y.shape, mark: y.name[0], cls: x && x.id === y.id ? 'lrow on' : 'lrow', pick: () => this.setState({ sSel: y.id, sShow: true }) })), has: list.length > 0, none: !list.length, clear: () => this.setState({ sText: '' }),
+d: x ? { name: x.name, mark: x.name[0], ink: x.ink, shape: x.shape === '0' ? '6px' : x.shape, cat: x.cat, stats: [['Outstanding', eur(out(x.id))], ['Spend in 2026', eur0(x.spend)], ['Invoices in 2026', String(x.count)], ['Discrepancy rate', ((rt / x.count) * 100).toFixed(1) + '%']].map((z) => ({ k: z[0], v: z[1] })), facts: [['Address', x.addr], ['VAT ID', x.vat], ['IBAN on record', x.iban], ['Payment terms', x.terms + ' days'], ['Billing contact', x.email], ['Supplier since', String(x.since)]].map((z) => ({ k: z[0], v: z[1] })),
+tabs: [['history', 'Invoice history ' + h.length], ['due', 'Outstanding payments'], ['issues', 'Recurring discrepancies']].map((z) => ({ label: z[1], on: s.sTab === z[0], cls: s.sTab === z[0] ? 'tab on' : 'tab', pick: () => this.setState({ sTab: z[0] }) })), isI: s.sTab === 'issues', isH: s.sTab !== 'issues',
+rows: h.filter((v) => s.sTab === 'history' || !['paid', 'rejected'].includes(v.status)).map((v) => this.rowVM(v)), hasR: h.filter((v) => s.sTab === 'history' || !['paid', 'rejected'].includes(v.status)).length > 0, noR: !h.filter((v) => s.sTab === 'history' || !['paid', 'rejected'].includes(v.status)).length, rec: x.rec.map((r) => ({ t: r[0], c: r[1], w: (r[1] / 11) * 100 })), hasRec: x.rec.length > 0, noRec: !x.rec.length, openI: op.map((i) => ({ t: i.title, id: i.inv, go: () => this.go('validation', { vSel: i.id, vOpen: true, vType: 'all', vShow: true }) })), hasOpen: op.length > 0 } : null };
+}
+analytics() {
+const st = this.stats(this.state.range), max = Math.max(...st.types), a = st.h[0], z = st.h[st.h.length - 1], b = this.state.set;
+return { ranges: this.ranges('range', [3, 6, 12]), bars: st.bars, time: st.h.map((r) => ({ label: r.m, a: r.min })), rate: st.h.map((r) => ({ label: r.m, a: (r.disc / r.v) * 100 })), n1: ['Average review time'], n2: ['Discrepancy rate'],
+auto: st.auto.toFixed(0) + '%', autoN: 'Up from ' + a.auto + '% in ' + a.m + ' to ' + z.auto + '% in ' + z.m, min: st.min.toFixed(1) + ' min', minN: a.min + ' min in ' + a.m + ', ' + z.min + ' min in ' + z.m, disc: ((st.disc / st.vol) * 100).toFixed(1) + '%', discN: st.disc + ' of ' + st.vol.toLocaleString('en-IE') + ' invoices', vol: st.vol.toLocaleString('en-IE'), volN: Math.round(st.vol / st.h.length) + ' a month on average',
+save: eur0(st.save), hrs: Math.round(st.hrs).toLocaleString('en-IE'), how: b.base + ' min by hand, less ' + st.min.toFixed(1) + ' min of review, across ' + st.vol.toLocaleString('en-IE') + ' invoices at €' + b.rate + ' an hour.', types: Object.values(TYPES).map((t, i) => ({ t, c: st.types[i], w: (st.types[i] / max) * 100 })).sort((x, y) => y.c - x.c), change: () => this.go('settings') };
+}
+settings() {
+const b = this.state.set, up = (k) => (e) => { const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value.replace(/[^\d.]/g, ''); this.setState((s) => ({ set: { ...s.set, [k]: v } })); };
+return { b, th: up('threshold'), sec: up('second'), tol: up('tol'), base: up('base'), rate: up('rate'), rules: [['dup', 'Duplicate invoices', 'Same supplier, PO and total within 60 days'], ['totals', 'Totals', 'Lines, net amount, VAT and total must agree'], ['tax', 'VAT treatment', 'Rate and amount agree, and cross-border rules apply'], ['bank', 'Bank details', 'IBAN must match the supplier record']].map((r) => ({ id: 'r-' + r[0], t: r[1], b: r[2], on: b[r[0]], ch: up(r[0]) })),
+ints: [['Python backend', 'Receives files and runs extraction and validation', 'POST /invoices/:id/extract'], ['Claude API', 'Reads documents and explains discrepancies', 'Called by the backend'], ['Supabase', 'Stores invoices, decisions and the audit trail', 'Table: invoices'], ['n8n', 'Sends reminders and correction requests', 'Webhook: invoice.updated']].map((r) => ({ t: r[0], b: r[1], c: r[2] })), empty: () => this.demo('empty'), error: () => this.demo('error'), reset: () => this.demo('reset') };
+}
+renderVals() {
+TOL = num(this.state.set.tol);
+const s = this.state, q = s.q.toLowerCase().trim(), blank = !s.inv.length, m = s.modal, mv = m && s.inv.find((v) => v.id === m.id), pv = s.preview && s.inv.find((v) => v.id === s.preview), scr = s.screen, live = !s.loading && !s.error;
+const nCount = { validation: s.issues.filter((i) => i.open).length, approvals: s.inv.filter((v) => v.status === 'pending').length };
+const is = {}; NAV.forEach((n) => { is[n[0]] = live && scr === n[0]; }); is.detail = live && scr === 'detail';
+const need0 = blank && ['overview', 'analytics', 'detail'].includes(scr) && live; if (need0) is[scr] = false;
+const hits = q ? [...s.inv.filter((v) => (v.id + ' ' + v.f.number + ' ' + S[v.sid].name + ' ' + v.f.po).toLowerCase().includes(q)).slice(0, 5).map((v) => ({ t: v.id + ' · ' + v.f.number, b: S[v.sid].name + ', ' + eur(num(v.f.total)), go: () => { this.setState({ q: '' }); this.open(v.id); } })), ...SUP.filter((x) => x.name.toLowerCase().includes(q)).slice(0, 3).map((x) => ({ t: x.name, b: 'Supplier in ' + x.city, go: () => { this.setState({ q: '' }); this.go('suppliers', { sSel: x.id, sText: '', sShow: true }); } }))] : [];
+const mode = s.w < 860 ? 'n m' : s.w < 1200 ? 'm' : 'w';
+return {
+root: this.setRoot, mainRef: this.setMain, mode: 'app ' + mode + (s.navOpen ? ' nav-open' : ''), small: s.w < 860, ph: s.w < 860 ? 'Search' : 'Search invoices and suppliers', openNav: () => this.setState({ navOpen: true }), closeNav: () => this.setState({ navOpen: false }), navOpen: s.navOpen,
+nav: NAV.map((n) => { const on = scr === n[0] || (scr === 'detail' && n[0] === 'invoices'); return { label: n[1], d: ICON[n[0]], on: on ? 'page' : undefined, cls: on ? 'nv on' : 'nv', c: nCount[n[0]] || 0, has: !!nCount[n[0]], go: () => this.go(n[0], { vShow: false, aShow: false, sShow: false }) }; }),
+q: s.q, onQ: (e) => this.setState({ q: e.target.value, qOpen: true }), focQ: () => this.setState({ qOpen: true }), blurQ: () => setTimeout(() => this.set({ qOpen: false }), 180), hits, showHits: s.qOpen && !!q, noHits: !hits.length, toUpload: () => this.go('upload'),
+is, loading: s.loading, error: s.error && !s.loading, retry: () => this.demo('reset'), blank: need0, k6: [1, 2, 3, 4, 5, 6].map((i) => ({ i })), k5: [1, 2, 3, 4, 5].map((i) => ({ i })),
+ov: is.overview ? this.overview() : null, up: is.upload ? this.upload() : null, li: is.invoices ? this.invoices() : null, dt: is.detail ? this.detail() : null, va: is.validation ? this.validation() : null, ap: is.approvals ? this.approvals() : null, su: is.suppliers ? this.suppliers() : null, an: is.analytics ? this.analytics() : null, se: is.settings ? this.settings() : null,
+toasts: s.toasts.map((t) => ({ ...t, cls: t.kind === 'err' ? 'tk bad' : 'tk done', hasU: !!t.undo, un: () => { this.drop(t.id); t.undo(); }, x: () => this.drop(t.id) })),
+modal: m ? { title: m.title, go: s.mBusy ? 'Saving…' : m.go, cls: m.kind === 'reject' ? 'btn danger' : 'btn pri', need: !!m.need, lab: m.need ? (m.kind === 'correction' ? 'What should the supplier correct?' : 'Reason') : 'Note (optional)', tick: !!m.tick, ticked: s.mTick, sup: mv ? S[mv.sid].name : '', total: mv ? eur(num(mv.f.total)) : '', iban: mv ? mv.f.iban : '', note: { approve: mv && this.two(mv) ? 'This is over ' + eur0(this.limit) + ', so Tomasz Reinholt must approve it too. No payment is made from InvoiceIQ.' : 'Approval lets Treasury release the payment in the bank portal. No payment is made from InvoiceIQ.', reject: 'The invoice is closed and kept in the audit trail.', correction: 'The invoice is paused until a corrected version arrives. The demo records the request but sends no email.', apply: 'The change is marked as confirmed by you. The original document stays as it is.', dismiss: 'The issue closes and your decision is kept in the audit trail.' }[m.kind] } : null,
+hasModal: !!m, dlg: this.setDlg, mText: s.mText, onM: (e) => this.setState({ mText: e.target.value, mErr: '' }), onT: (e) => this.setState({ mTick: e.target.checked, mErr: '' }), mErr: s.mErr, mBusy: s.mBusy, okM: () => this.confirm(), noM: () => this.setState({ modal: null }), esc: (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.setState({ modal: null, preview: null }); } },
+hasPv: !!pv, pv: pv ? { id: pv.id, file: pv.file, doc: pv.doc, fs: s.w < 860 ? 7 : 11.5, open: () => this.open(pv.id) } : null, noP: () => this.setState({ preview: null })
+};
+}
+}
+</script>
+</body>
+</html>

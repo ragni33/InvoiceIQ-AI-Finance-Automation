@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice document</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap">
+<style>body{margin:0}
+.idoc{width:100%;border-collapse:separate;border-spacing:0}
+.idoc th{padding:.6em .3em;text-align:left;font-weight:600;border-bottom:1px solid #1c2233}
+.idoc td{padding:.75em .3em;border-bottom:1px solid #e3e5ea;vertical-align:top}
+.idoc .r{text-align:right;white-space:nowrap}</style>
+</helmet>
+<div style="font-family: Geist, system-ui, sans-serif; font-size: {{fs}}px; line-height: 1.45; width: 46em; min-height: 63em; box-sizing: border-box; padding: 3.4em 3.4em 2.6em; background: #fff; color: #1c2233; display: flex; flex-direction: column; gap: 2.6em; font-variant-numeric: tabular-nums">
+<div style="display: flex; justify-content: space-between; gap: 2em; align-items: flex-start">
+<div style="display: flex; gap: 1em; align-items: center; {{hl.supplier}}"><span aria-hidden="true" style="width: 3em; height: 3em; border-radius: {{d.shape}}; background: {{d.ink}}; color: #fff; display: grid; place-items: center; font-weight: 600"><span style="font-size: 1.3em">{{d.mark}}</span></span><div><div style="font-size: 1.25em; font-weight: 600">{{d.supplier}}</div><div style="color: #555d70">{{d.addr}}</div></div></div>
+<div style="font-size: 1.9em; font-weight: 500; color: {{d.ink}}">{{l.inv}}</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 2em">
+<div style="display: flex; flex-direction: column; gap: .2em"><span style="color: #555d70">{{l.to}}</span><span style="font-weight: 600">{{d.buyer}}</span><span>{{d.baddr}}</span></div>
+<div style="display: grid; grid-template-columns: auto auto; gap: .25em 1.4em; align-content: start">
+<span style="color: #555d70">{{l.no}}</span><span style="text-align: right; font-weight: 600; {{hl.number}}">{{d.number}}</span>
+<span style="color: #555d70">{{l.date}}</span><span style="text-align: right; {{hl.date}}">{{d.date}}</span>
+<sc-if value="{{d.due}}" hint-placeholder-val="{{ true }}"><span style="color: #555d70">{{l.due}}</span><span style="text-align: right; {{hl.due}}">{{d.due}}</span></sc-if>
+<sc-if value="{{d.po}}" hint-placeholder-val="{{ true }}"><span style="color: #555d70">PO</span><span style="text-align: right; {{hl.po}}">{{d.po}}</span></sc-if>
+</div></div>
+<div style="{{hl.lines}}"><table class="idoc"><thead><tr><th scope="col" style="width: 50%">{{l.desc}}</th><th scope="col" class="r" style="width: 14%">{{l.qty}}</th><th scope="col" class="r" style="width: 18%">{{l.unit}}</th><th scope="col" class="r" style="width: 18%">{{l.amt}}</th></tr></thead>
+<tbody><sc-for list="{{d.lines}}" as="r" hint-placeholder-count="3"><tr><td>{{r.desc}}</td><td class="r">{{r.qty}}</td><td class="r">{{r.unit}}</td><td class="r">{{r.amt}}</td></tr></sc-for></tbody></table></div>
+<div style="align-self: flex-end; width: 21em; display: flex; flex-direction: column; gap: .5em">
+<div style="display: flex; justify-content: space-between; {{hl.net}}"><span>{{l.net}}</span><span>{{d.net}}</span></div>
+<div style="display: flex; justify-content: space-between; {{hl.tax}}"><span>{{l.vat}} {{d.rate}} %</span><span>{{d.tax}}</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: .6em; border-top: 1px solid #1c2233; font-weight: 600"><span style="font-size: 1.15em">{{l.total}}</span><span style="font-size: 1.15em; {{hl.total}}">{{d.total}}</span></div>
+</div>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1em 2em; padding-top: 1.2em; border-top: 1px solid #e3e5ea; color: #555d70">
+<span>{{l.vatid}} <span style="color: #1c2233; {{d.smudge}}{{hl.vatId}}">{{d.vatId}}</span></span><span>IBAN <span style="color: #1c2233; {{hl.iban}}">{{d.iban}}</span></span><span>Specimen: fictional company</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fs":{"editor":"range","min":5,"max":16,"step":0.5,"default":11},"focus":{"editor":"enum","options":["","supplier","number","date","due","po","lines","net","tax","total","vatId","iban"],"default":""},"doc":{"editor":null},"$preview":{"width":506,"height":693}}'>
+const L = {
+de: ['Rechnung', 'Rechnung an', 'Rechnungsnr.', 'Datum', 'Fällig am', 'Beschreibung', 'Menge', 'Einzelpreis', 'Betrag', 'Nettobetrag', 'USt.', 'Gesamtbetrag', 'USt-IdNr.'],
+fr: ['Facture', 'Facturé à', 'N° de facture', 'Date', 'Échéance', 'Désignation', 'Qté', 'Prix unit.', 'Montant', 'Total HT', 'TVA', 'Total TTC', 'N° TVA'],
+it: ['Fattura', 'Spett.le', 'Fattura n.', 'Data', 'Scadenza', 'Descrizione', 'Q.tà', 'Prezzo unit.', 'Importo', 'Imponibile', 'IVA', 'Totale', 'P. IVA'],
+en: ['Invoice', 'Bill to', 'Invoice no.', 'Date', 'Due date', 'Description', 'Qty', 'Unit price', 'Amount', 'Subtotal', 'VAT', 'Total', 'VAT no.'],
+nl: ['Factuur', 'Factuur aan', 'Factuurnr.', 'Datum', 'Vervaldatum', 'Omschrijving', 'Aantal', 'Prijs', 'Bedrag', 'Subtotaal', 'Btw', 'Totaal', 'Btw-nr.'],
+es: ['Factura', 'Facturar a', 'N.º factura', 'Fecha', 'Vencimiento', 'Concepto', 'Cant.', 'Precio', 'Importe', 'Base imponible', 'IVA', 'Total', 'NIF-IVA'],
+fi: ['Lasku', 'Laskutusosoite', 'Laskun nro', 'Päivämäärä', 'Eräpäivä', 'Kuvaus', 'Määrä', 'À-hinta', 'Summa', 'Veroton', 'ALV', 'Yhteensä', 'ALV-tunnus'],
+pt: ['Fatura', 'Faturar a', 'Fatura n.º', 'Data', 'Vencimento', 'Descrição', 'Qtd.', 'Preço unit.', 'Valor', 'Subtotal', 'IVA', 'Total', 'NIF']
+};
+const LOC = { de: 'de-DE', fr: 'fr-FR', it: 'it-IT', en: 'en-IE', nl: 'nl-NL', es: 'es-ES', fi: 'fi-FI', pt: 'pt-PT' };
+const SAMPLE = { lang: 'de', supplier: 'Nordhafen Logistik GmbH', addr: 'Kaistraße 14, 20457 Hamburg', mark: 'N', ink: '#17456B', shape: '50%', buyer: 'Haldenbrook Deutschland GmbH', baddr: 'Lindenallee 8, 50668 Köln', number: 'NL-2026-04417', date: '2026-12-11', due: '2027-01-10', po: 'PO-7718', lines: [{ desc: 'Stückgutfracht Hamburg – München', qty: 6, unit: 412.5 }, { desc: 'Zollabfertigung', qty: 2, unit: 185 }, { desc: 'Treibstoffzuschlag 8 %', qty: 1, unit: 198 }], net: 3043, rate: 19, tax: 578.17, total: 3621.17, vatId: 'DE 293 847 561', iban: 'DE12 2005 •••• 4471 03' };
+class Component extends DCLogic {
+renderVals() {
+const o = this.props.doc ?? SAMPLE, k = L[o.lang] || L.en, loc = LOC[o.lang] || 'en-IE', foc = this.props.focus ?? '';
+const m = (v) => Number(v).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 3, useGrouping: 'always' }) ;
+const e = (v) => (o.lang === 'en' ? '€' + m(v) : m(v) + ' €');
+const dt = (s) => { if (!s) return ''; const [y, mo, d] = s.split('-'); return o.lang === 'de' ? d + '.' + mo + '.' + y : o.lang === 'nl' ? d + '-' + mo + '-' + y : o.lang === 'fi' ? +d + '.' + +mo + '.' + y : d + '/' + mo + '/' + y; };
+const hl = {};
+['supplier', 'number', 'date', 'due', 'po', 'lines', 'net', 'tax', 'total', 'vatId', 'iban'].forEach((f) => { hl[f] = f === foc || (foc === 'rate' && f === 'tax') ? 'background: #E4E5FB; box-shadow: 0 0 0 .3em #E4E5FB; border-radius: .2em' : ''; });
+return { fs: this.props.fs ?? 11, hl,
+l: { inv: k[0], to: k[1], no: k[2], date: k[3], due: k[4], desc: k[5], qty: k[6], unit: k[7], amt: k[8], net: k[9], vat: k[10], total: k[11], vatid: k[12] },
+d: { ...o, smudge: o.smudge ? 'filter: blur(.22em); ' : '', date: dt(o.date), due: dt(o.due), net: e(o.net), tax: e(o.tax), total: e(o.total), rate: String(o.rate).replace('.', o.lang === 'en' ? '.' : ','), lines: o.lines.map((r) => ({ desc: r.desc, qty: Number(r.qty).toLocaleString(loc), unit: m(r.unit), amt: m(Math.round(r.qty * r.unit * 100) / 100) })) } };
+}
+}
+</script>
+</body>
+</html>
